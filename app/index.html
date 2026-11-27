@@ -1,0 +1,4316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savdhan Awaaz — Scam Call Guard</title>
+  <style>
+    :root {
+      --bg: #F7F4EC;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEAE0;
+      --interim-bg: #F4F2EC;
+      --interim-text: #5C5C5C;
+      --border: #D6CFC2;
+      --strong-border: #8C8577;
+      --text: #141414;
+      --text-muted: #4A4A4A;
+      --pill-active-bg: #141414;
+      --pill-active-text: #FFFFFF;
+      --score-pill-bg: #FFFFFF;
+      --meter-track-bg: rgba(0, 0, 0, 0.12);
+      --green: #1E8E3E;
+      --green-bg: #E6F4EA;
+      --green-banner-text: #0D421D;
+      --amber: #F29900;
+      --amber-text: #1F1400;
+      --amber-bg: #FEF3D6;
+      --amber-banner-text: #1F1400;
+      --red: #D93025;
+      --red-bg: #FCE8E6;
+      --red-banner-text: #6B0E08;
+      --highlight: #FFE066;
+      --focus: #0B57D0;
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-soft: #21262D;
+      --interim-bg: #1B2028;
+      --interim-text: #D0D7DE;
+      --border: #484F58;
+      --strong-border: #8B949E;
+      --text: #FFFFFF;
+      --text-muted: #D0D7DE;
+      --pill-active-bg: #FFFFFF;
+      --pill-active-text: #0D1117;
+      --score-pill-bg: #0D1117;
+      --meter-track-bg: rgba(255, 255, 255, 0.2);
+      --green: #1E8E3E;
+      --green-bg: #0F2E1A;
+      --green-banner-text: #7EE787;
+      --amber: #F29900;
+      --amber-text: #1F1400;
+      --amber-bg: #2E2008;
+      --amber-banner-text: #FFD166;
+      --red: #D93025;
+      --red-bg: #361214;
+      --red-banner-text: #FFA198;
+      --highlight: #FFE066;
+      --focus: #79C0FF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans Devanagari", "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 20px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 32px;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeSlideIn 0.22s ease-out;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      min-height: 64px;
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      line-height: 1.25;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--green);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #177532;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--strong-border);
+      width: 100%;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-soft);
+    }
+
+    .btn-amber {
+      background-color: var(--amber);
+      color: var(--amber-text);
+      width: 100%;
+    }
+
+    .btn-danger {
+      background-color: var(--red);
+      color: #FFFFFF;
+      width: 100%;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: #B9251C;
+    }
+
+    .btn-back {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      align-self: flex-start;
+      padding: 12px 18px;
+      width: auto;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] .card {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle,
+    .theme-toggle {
+      display: inline-flex;
+      background-color: var(--surface);
+      border: 2px solid var(--strong-border);
+      border-radius: var(--radius);
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .lang-btn,
+    .theme-btn {
+      flex: 1;
+      min-height: 64px;
+      background: transparent;
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 20px;
+      padding: 10px 12px;
+    }
+
+    .lang-btn.active,
+    .theme-btn.active {
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+    }
+
+    /* Guard Badge */
+    .guard-badge {
+      background-color: var(--green);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 22px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(30, 142, 62, 0.22);
+    }
+
+    .guard-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guard-status-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .guard-status-sub {
+      font-size: 20px;
+      opacity: 0.95;
+    }
+
+    /* Voice commands & notices */
+    .voice-cmd-box {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .voice-cmd-list {
+      color: var(--text-muted);
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    .btn-voice {
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      width: 100%;
+    }
+
+    .btn-voice.listening {
+      background-color: var(--green);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(30, 142, 62, 0.28);
+    }
+
+    .notice-banner {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text);
+      font-size: 20px;
+    }
+
+    .notice-banner.error {
+      background-color: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red-banner-text);
+    }
+
+    .notice-banner.info {
+      background-color: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber-banner-text);
+    }
+
+    .notice-banner.privacy {
+      background-color: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green-banner-text);
+      font-weight: 600;
+    }
+
+    .prototype-note {
+      color: var(--text-muted);
+      font-size: 20px;
+      text-align: center;
+      padding: 4px 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Scenario Cards */
+    .scenario-card {
+      width: 100%;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      gap: 14px;
+      min-height: 84px;
+    }
+
+    .scenario-card:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .scenario-card.safe-card {
+      border-color: var(--green);
+      background-color: var(--green-bg);
+    }
+
+    .scenario-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      font-weight: 800;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .scenario-card.safe-card .scenario-tag {
+      background-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .scenario-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .scenario-title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .scenario-desc {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Quick tap fallback grid on Home */
+    .quick-tap-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Live Call Screen */
+    .call-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .call-timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 800;
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 14px;
+    }
+
+    .risk-card {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      border: 3px solid var(--green);
+      background-color: var(--green-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .risk-card.level-careful {
+      border-color: var(--amber);
+      background-color: var(--amber-bg);
+    }
+
+    .risk-card.level-danger {
+      border-color: var(--red);
+      background-color: var(--red-bg);
+    }
+
+    .risk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .risk-label {
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .risk-score-pill {
+      font-size: 20px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--score-pill-bg);
+      border: 2px solid currentColor;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 18px;
+      background-color: var(--meter-track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--green);
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.25s ease;
+    }
+
+    .level-careful .meter-fill {
+      background-color: var(--amber);
+    }
+
+    .stress-card {
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 2px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stress-card.level-elevated {
+      border-color: var(--amber);
+      background-color: var(--amber-bg);
+    }
+
+    .stress-card.level-high {
+      border-color: var(--red);
+      background-color: var(--red-bg);
+    }
+
+    .stress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stress-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stress-title {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stress-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+      background-color: var(--green-bg);
+      color: var(--green-banner-text);
+      flex-shrink: 0;
+    }
+
+    .stress-card.level-elevated .stress-badge {
+      background-color: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .stress-card.level-high .stress-badge {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .stress-meter-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--meter-track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stress-meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--green);
+      border-radius: 999px;
+      transition: width 0.28s ease, background-color 0.25s ease;
+    }
+
+    .stress-card.level-elevated .stress-meter-fill {
+      background-color: var(--amber);
+    }
+
+    .stress-card.level-high .stress-meter-fill {
+      background-color: var(--red);
+    }
+
+    .stress-detail {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stress-advice {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--amber-banner-text);
+    }
+
+    .stress-card.level-high .stress-advice {
+      color: var(--red-banner-text);
+    }
+
+    .level-danger .meter-fill {
+      background-color: var(--red);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .signal-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      font-size: 20px;
+      font-weight: 700;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .transcript-box {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      min-height: 220px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .transcript-empty {
+      color: var(--text-muted);
+      font-size: 20px;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .bubble {
+      background-color: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 16px 16px 16px 4px;
+      padding: 14px 16px;
+      font-size: 20px;
+      line-height: 1.5;
+      align-self: flex-start;
+      max-width: 96%;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .bubble.interim {
+      color: var(--interim-text);
+      background-color: var(--interim-bg);
+      border-style: dashed;
+      font-style: italic;
+    }
+
+    mark.trigger-highlight {
+      background-color: var(--highlight);
+      color: #141414;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+
+    .manual-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 64px;
+      font-family: inherit;
+      font-size: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--strong-border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .call-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Warning Overlay */
+    .warning-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    .warning-overlay.active {
+      display: flex;
+    }
+
+    .warning-overlay.level-careful {
+      background-color: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .warning-overlay.level-danger {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .warning-inner {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .warning-huge-title {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .warning-huge-body {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .warning-overlay.level-careful .btn-overlay-hangup {
+      background-color: #141414;
+      color: #FFFFFF;
+    }
+
+    .warning-overlay.level-danger .btn-overlay-hangup {
+      background-color: #FFFFFF;
+      color: #B91C1C;
+    }
+
+    .warning-overlay.level-careful .btn-overlay-know {
+      background-color: #FFFFFF;
+      color: #141414;
+      border-color: #141414;
+    }
+
+    .warning-overlay.level-danger .btn-overlay-know {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    /* Family Alert Slide-Up Card */
+    .family-alert-card {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(120%);
+      width: calc(100% - 32px);
+      max-width: 460px;
+      z-index: 120;
+      background-color: #141414;
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.3s ease;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .family-alert-card.visible {
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .family-alert-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--green);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .btn-alert-dismiss {
+      background-color: #FFFFFF;
+      color: #141414;
+      width: 100%;
+    }
+
+    /* Voice Commands Modal */
+    .voice-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background-color: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .voice-modal-backdrop.active {
+      display: flex;
+    }
+
+    .voice-modal-dialog {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90dvh;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .voice-modal-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .voice-modal-header-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--green-bg);
+      color: var(--green-banner-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .voice-modal-title {
+      flex: 1;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .voice-modal-close-icon {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 8px;
+      border-radius: 12px;
+      background-color: transparent;
+      color: var(--text);
+      border: 2px solid transparent;
+    }
+
+    .voice-modal-close-icon:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .voice-modal-subtitle {
+      font-size: 20px;
+      color: var(--text-muted);
+    }
+
+    .voice-modal-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .voice-guide-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background-color: var(--surface-soft);
+      border: 2px solid var(--border);
+    }
+
+    .voice-guide-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .voice-guide-icon.tone-amber {
+      background-color: var(--amber-bg);
+      color: var(--amber-banner-text);
+    }
+
+    .voice-guide-icon.tone-green {
+      background-color: var(--green-bg);
+      color: var(--green-banner-text);
+    }
+
+    .voice-guide-icon.tone-red {
+      background-color: var(--red-bg);
+      color: var(--red-banner-text);
+    }
+
+    .voice-guide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .voice-guide-phrase {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .voice-guide-desc {
+      font-size: 20px;
+      color: var(--text-muted);
+    }
+
+    .voice-guide-when {
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 2px solid var(--strong-border);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    /* Summary Screen */
+    .summary-signal-item {
+      border: 2px solid var(--border);
+      background-color: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tips-list li {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    /* Recent Call History */
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background-color: var(--surface-soft);
+      font-size: 20px;
+    }
+
+    .history-date {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .history-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .history-badge.level-safe {
+      background-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    .history-badge.level-careful {
+      background-color: var(--amber);
+      color: var(--amber-text);
+    }
+
+    .history-badge.level-danger {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .history-empty {
+      color: var(--text-muted);
+      font-size: 20px;
+    }
+
+    .history-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .history-filter-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 64px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--strong-border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .history-filter-option input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: var(--pill-active-bg);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .history-filter-option:has(input[type="radio"]:checked) {
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+    }
+
+    .history-filter-option:has(input[type="radio"]:checked) input[type="radio"] {
+      accent-color: var(--pill-active-text);
+    }
+
+    /* 30-Day Risk Statistics Chart */
+    .stats-stacked-track {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background-color: var(--surface-soft);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .stats-seg {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .stats-seg.seg-safe { background-color: var(--green); }
+    .stats-seg.seg-careful { background-color: var(--amber); }
+    .stats-seg.seg-danger { background-color: var(--red); }
+
+    .stats-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stats-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stats-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stats-bar-track {
+      width: 100%;
+      height: 20px;
+      border-radius: 999px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stats-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-bar-fill.bar-total { background-color: var(--pill-active-bg); }
+    .stats-bar-fill.bar-danger { background-color: var(--red); }
+    .stats-bar-fill.bar-careful { background-color: var(--amber); }
+    .stats-bar-fill.bar-safe { background-color: var(--green); }
+
+    /* Emergency SOS */
+    .sos-home-card {
+      border-color: rgba(217, 48, 37, 0.6);
+    }
+
+    .sos-home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sos-edit-btn {
+      min-height: 48px;
+      padding: 8px 14px;
+      width: auto;
+      background-color: var(--surface-soft);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      border-radius: 12px;
+      font-size: 20px;
+    }
+
+    .sos-contact-summary {
+      background-color: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sos-mode-pill {
+      align-self: flex-start;
+      background-color: var(--red-bg);
+      color: var(--red-banner-text);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .sos-call-panel {
+      background-color: var(--red-bg);
+      border: 2px solid var(--red);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-sos {
+      background-color: #B91C1C;
+      color: #FFFFFF;
+      width: 100%;
+      min-height: 72px;
+      border-radius: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 14px 18px;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .btn-sos:hover:not(:disabled) {
+      background-color: #991B1B;
+    }
+
+    .btn-sos-title {
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-sos-sub {
+      font-size: 20px;
+      font-weight: 600;
+      opacity: 0.94;
+    }
+
+    .btn-sos-alt {
+      background-color: var(--surface);
+      color: var(--red-banner-text);
+      border: 2px solid var(--red);
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+    }
+
+    .sos-radio-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background-color: var(--surface-soft);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sos-radio-row input[type="radio"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--red);
+    }
+
+    .sos-radio-row:has(input[type="radio"]:checked) {
+      background-color: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red-banner-text);
+    }
+
+    /* Privacy Mode (Anti-Shoulder-Surfing) */
+    .transcript-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .transcript-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-privacy-toggle {
+      min-height: 48px;
+      padding: 8px 14px;
+      width: auto;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      border-radius: 14px;
+      font-size: 20px;
+    }
+
+    .btn-privacy-toggle.active {
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+    }
+
+    .btn-privacy-rehide {
+      min-height: 48px;
+      padding: 8px 12px;
+      width: auto;
+      background-color: var(--surface-soft);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      border-radius: 12px;
+      font-size: 20px;
+    }
+
+    .transcript-wrapper {
+      position: relative;
+      border-radius: var(--radius);
+    }
+
+    .transcript-box.blurred > :not(.transcript-privacy-overlay) {
+      filter: blur(11px);
+      opacity: 0.22;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .transcript-privacy-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      background-color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+      z-index: 5;
+      border: 2px solid var(--strong-border);
+      width: 100%;
+      height: 100%;
+    }
+
+    [data-theme="dark"] .transcript-privacy-overlay {
+      background-color: rgba(22, 27, 34, 0.78);
+    }
+
+    .transcript-privacy-pill {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--strong-border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    svg.icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    svg.icon-lg {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Voice fallback small notice (shown only if chosen language lacks TTS voice) -->
+    <div id="voice-fallback-notice" class="notice-banner info hidden" role="status" aria-live="polite"></div>
+
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active" aria-labelledby="home-title">
+      <div class="top-bar">
+        <div class="brand-title">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" fill="#1E8E3E"/>
+            <path d="M9.5 12.2L11.3 14L15 10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1 id="home-title">Savdhan Awaaz</h1>
+        </div>
+      </div>
+
+      <!-- Language Toggle -->
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-lang-en" type="button" class="lang-btn active">English</button>
+        <button id="btn-lang-hi" type="button" class="lang-btn">हिंदी</button>
+      </div>
+
+      <!-- Theme Switcher (Light / High-Contrast Dark Mode) -->
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button id="btn-theme-light" type="button" class="theme-btn active" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M12 2V4.5M12 19.5V22M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2 12H4.5M19.5 12H22M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span id="txt-theme-light">Light</span>
+        </button>
+        <button id="btn-theme-dark" type="button" class="theme-btn" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5A8.5 8.5 0 1 0 20.5 14.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <span id="txt-theme-dark">Dark</span>
+        </button>
+      </div>
+
+      <!-- Guard is ON Badge -->
+      <div class="guard-badge" role="status">
+        <div class="guard-icon-wrap" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#FFFFFF" stroke-width="2.2"/>
+            <path d="M9 12L11 14L15 10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div id="guard-badge-title" class="guard-status-title">Guard is ON</div>
+          <div id="guard-badge-sub" class="guard-status-sub">Ready to check calls for scams</div>
+        </div>
+      </div>
+
+      <!-- Main Actions -->
+      <button id="btn-start-demo" type="button" class="btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6.6 10.8C8.0 13.6 10.4 16.0 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 14.9C17.6 15.3 18.8 15.5 20 15.5C20.6 15.5 21 15.9 21 16.5V20C21 20.6 20.6 21 20 21C10.6 21 3 13.4 3 4C3 3.4 3.4 3 4 3H7.5C8.1 3 8.5 3.4 8.5 4C8.5 5.2 8.7 6.4 9.1 7.5C9.2 7.9 9.1 8.3 8.8 8.6L6.6 10.8Z" fill="currentColor"/>
+        </svg>
+        <span id="txt-start-demo">Start Demo Call</span>
+      </button>
+
+      <button id="btn-live-mic" type="button" class="btn-secondary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 18V21M9 21H15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="txt-live-mic">Live Mic Mode</span>
+      </button>
+
+      <!-- Voice Commands Card -->
+      <div class="voice-cmd-box">
+        <button id="btn-voice-cmd" type="button" class="btn-voice">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+            <path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M12 18V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span id="txt-voice-cmd-btn">Voice commands</span>
+        </button>
+
+        <p id="txt-voice-cmd-list" class="voice-cmd-list"></p>
+
+        <button id="btn-open-voice-guide" type="button" class="btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M9.5 9.5C9.5 8.1 10.6 7 12 7C13.4 7 14.5 8.1 14.5 9.5C14.5 10.8 13.3 11.4 12.5 12C12.1 12.3 12 12.7 12 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="16.8" r="1.2" fill="currentColor"/>
+          </svg>
+          <span id="txt-open-voice-guide">See all voice commands</span>
+        </button>
+
+        <div id="home-voice-feedback" class="notice-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Shown after 2 unclear voice tries or if mic unavailable -->
+        <div id="home-fallback-taps" class="quick-tap-grid hidden">
+          <button type="button" class="btn-secondary quick-scenario-btn" data-scenario="A" id="quick-tap-a"></button>
+          <button type="button" class="btn-secondary quick-scenario-btn" data-scenario="B" id="quick-tap-b"></button>
+          <button type="button" class="btn-secondary quick-scenario-btn" data-scenario="C" id="quick-tap-c"></button>
+          <button type="button" class="btn-secondary quick-scenario-btn" data-scenario="D" id="quick-tap-d"></button>
+        </div>
+      </div>
+
+      <!-- Emergency SOS Contact Card -->
+      <div class="card sos-home-card" id="home-sos-card" aria-labelledby="home-sos-heading">
+        <div class="sos-home-header">
+          <h3 id="home-sos-heading">Emergency SOS Contact</h3>
+          <button id="btn-edit-sos" type="button" class="sos-edit-btn">Edit</button>
+        </div>
+        <div class="sos-contact-summary">
+          <div id="home-sos-contact-line" style="font-weight: 800;">Rohan • +91 98765 43210</div>
+          <span id="home-sos-mode-pill" class="sos-mode-pill">Send SOS SMS</span>
+        </div>
+      </div>
+
+      <!-- Recent Completed Calls History (last 5 in localStorage) -->
+      <div class="card" aria-labelledby="home-history-heading">
+        <h3 id="home-history-heading">Recent Calls</h3>
+        <fieldset id="history-filter-group" class="history-filters">
+          <label class="history-filter-option" for="filter-history-all">
+            <input type="radio" id="filter-history-all" name="history-filter" value="all" checked />
+            <span id="lbl-filter-all">All</span>
+          </label>
+          <label class="history-filter-option" for="filter-history-safe">
+            <input type="radio" id="filter-history-safe" name="history-filter" value="safe" />
+            <span id="lbl-filter-safe">Safe</span>
+          </label>
+          <label class="history-filter-option" for="filter-history-careful">
+            <input type="radio" id="filter-history-careful" name="history-filter" value="careful" />
+            <span id="lbl-filter-careful">Careful</span>
+          </label>
+          <label class="history-filter-option" for="filter-history-danger">
+            <input type="radio" id="filter-history-danger" name="history-filter" value="danger" />
+            <span id="lbl-filter-danger">Danger</span>
+          </label>
+        </fieldset>
+        <div id="home-history-container"></div>
+      </div>
+
+      <!-- Last 30 Days Risk Statistics Summary Chart -->
+      <div class="card" id="home-stats-card" aria-labelledby="home-stats-heading">
+        <h3 id="home-stats-heading">Last 30 Days Summary</h3>
+        <div id="home-stats-chart" role="img" aria-label="Last 30 days call risk statistics"></div>
+      </div>
+
+      <!-- Privacy & Prototype Note -->
+      <div id="txt-privacy-banner" class="notice-banner privacy"></div>
+      <p id="txt-prototype-note" class="prototype-note"></p>
+    </section>
+
+    <!-- SCREEN 2: SCENARIO PICKER -->
+    <section id="screen-scenarios" class="screen" aria-labelledby="scenarios-title">
+      <button type="button" class="btn-back" data-back-home="true">
+        <span class="txt-back-home">Back to Home</span>
+      </button>
+
+      <h2 id="scenarios-title">Choose a Demo Call</h2>
+
+      <button type="button" class="scenario-card" data-scenario="A" id="card-scenario-a">
+        <span class="scenario-tag">A</span>
+        <span class="scenario-meta">
+          <span class="scenario-title" id="txt-sc-a-title">Digital Arrest</span>
+          <span class="scenario-desc" id="txt-sc-a-desc">Fake CBI cyber cell threat</span>
+        </span>
+      </button>
+
+      <button type="button" class="scenario-card" data-scenario="B" id="card-scenario-b">
+        <span class="scenario-tag">B</span>
+        <span class="scenario-meta">
+          <span class="scenario-title" id="txt-sc-b-title">Bank KYC</span>
+          <span class="scenario-desc" id="txt-sc-b-desc">Account block &amp; remote app trap</span>
+        </span>
+      </button>
+
+      <button type="button" class="scenario-card" data-scenario="C" id="card-scenario-c">
+        <span class="scenario-tag">C</span>
+        <span class="scenario-meta">
+          <span class="scenario-title" id="txt-sc-c-title">Courier Fine</span>
+          <span class="scenario-desc" id="txt-sc-c-desc">Customs parcel &amp; UPI demand</span>
+        </span>
+      </button>
+
+      <button type="button" class="scenario-card safe-card" data-scenario="D" id="card-scenario-d">
+        <span class="scenario-tag">D</span>
+        <span class="scenario-meta">
+          <span class="scenario-title" id="txt-sc-d-title">Family Call (safe)</span>
+          <span class="scenario-desc" id="txt-sc-d-desc">Normal chat with your son</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- SCREEN 3: LIVE CALL -->
+    <section id="screen-call" class="screen" aria-labelledby="call-mode-title">
+      <div class="call-header-bar">
+        <button type="button" class="btn-back" data-back-home="true">
+          <span class="txt-back-home">Back to Home</span>
+        </button>
+        <div id="call-timer" class="call-timer" aria-label="Call duration">00:00</div>
+      </div>
+
+      <h2 id="call-mode-title">Live Call Guard</h2>
+
+      <!-- Risk Meter -->
+      <div id="risk-card" class="risk-card" aria-live="polite">
+        <div class="risk-row">
+          <span id="risk-level-text" class="risk-label">Safe</span>
+          <span id="risk-score-text" class="risk-score-pill">0 / 100</span>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <div id="meter-fill" class="meter-fill"></div>
+        </div>
+        <div id="signal-chips" class="chips-wrap"></div>
+      </div>
+
+      <!-- Stress Level & Speaking Pace Indicator -->
+      <div id="stress-card" class="stress-card" aria-live="polite">
+        <div class="stress-header">
+          <div class="stress-title-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 13H7L9.5 7L13 17L16 10L18 13H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="stress-title-text" class="stress-title">Stress Level</span>
+          </div>
+          <span id="stress-level-badge" class="stress-badge">Normal</span>
+        </div>
+        <div class="stress-meter-track" aria-hidden="true">
+          <div id="stress-meter-fill" class="stress-meter-fill"></div>
+        </div>
+        <div id="stress-detail-text" class="stress-detail">Listening to voice pace...</div>
+        <div id="stress-advice-text" class="stress-advice hidden"></div>
+      </div>
+
+      <!-- Live Mic / Error Notice -->
+      <div id="call-mic-notice" class="notice-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- Verdict Notice ("Is this call real?") -->
+      <div id="call-verdict-banner" class="notice-banner info hidden" role="status" aria-live="polite"></div>
+
+      <!-- Transcript Header + Privacy Mode Toggle -->
+      <div class="transcript-header-bar">
+        <h3 id="transcript-heading">Live Transcript</h3>
+        <div class="transcript-header-actions">
+          <button id="btn-privacy-rehide" type="button" class="btn-privacy-rehide hidden">Blur again</button>
+          <button id="btn-privacy-mode" type="button" class="btn-privacy-toggle" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2.2"/>
+            </svg>
+            <span id="txt-privacy-mode">Privacy Mode: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Transcript -->
+      <div class="transcript-wrapper">
+        <div id="transcript-box" class="transcript-box" aria-live="polite">
+          <p id="transcript-empty" class="transcript-empty"></p>
+        </div>
+        <button id="transcript-privacy-overlay" type="button" class="transcript-privacy-overlay hidden">
+          <span class="transcript-privacy-pill">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 3L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M10.6 5.6C11.05 5.53 11.52 5.5 12 5.5C16 5.5 19.5 7.5 22 12C21.1 13.6 20 14.9 18.8 15.9M14.1 14.1C13.5 14.7 12.8 15 12 15C10.3 15 9 13.7 9 12C9 11.2 9.3 10.5 9.9 9.9M6.2 7.5C4.5 8.7 3.1 10.2 2 12C4.5 16.5 8 18.5 12 18.5C13.6 18.5 15.1 18.1 16.4 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="txt-privacy-tap-reveal">Transcript blurred for privacy. Tap to reveal</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Manual Input Fallback / Helper -->
+      <form id="manual-input-form" class="manual-input-row">
+        <label for="manual-caller-input" id="lbl-manual-input" style="font-weight: 700;"></label>
+        <input id="manual-caller-input" type="text" class="text-input" autocomplete="off" />
+        <button id="btn-manual-submit" type="submit" class="btn-secondary"></button>
+      </form>
+
+      <!-- Call Controls -->
+      <div class="call-controls-grid">
+        <button id="btn-pause-resume" type="button" class="btn-secondary"></button>
+        <button id="btn-end-call" type="button" class="btn-danger"></button>
+      </div>
+
+      <button id="btn-is-call-real" type="button" class="btn-amber">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+          <path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 18V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="txt-is-call-real">Is this call real?</span>
+      </button>
+
+      <div id="call-sos-banner" class="notice-banner error hidden" role="status" aria-live="polite"></div>
+
+      <div class="sos-call-panel">
+        <button id="btn-emergency-sos" type="button" class="btn-sos">
+          <span class="btn-sos-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3C8.5 3 6 5.5 6 9V14L4 17H20L18 14V9C18 5.5 15.5 3 12 3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M10 20C10.5 20.8 11.2 21.2 12 21.2C12.8 21.2 13.5 20.8 14 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <span id="txt-emergency-sos">Emergency SOS</span>
+          </span>
+          <span id="txt-emergency-sos-sub" class="btn-sos-sub">SMS alert to Rohan</span>
+        </button>
+        <button id="btn-emergency-sos-alt" type="button" class="btn-sos-alt">Call Contact (Rohan)</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: SUMMARY -->
+    <section id="screen-summary" class="screen" aria-labelledby="summary-title">
+      <button type="button" class="btn-back" data-back-home="true">
+        <span class="txt-back-home">Back to Home</span>
+      </button>
+
+      <h2 id="summary-title">Call Summary</h2>
+
+      <div id="summary-risk-card" class="risk-card">
+        <div class="risk-row">
+          <span id="summary-level-text" class="risk-label">Safe</span>
+          <span id="summary-score-text" class="risk-score-pill">0 / 100</span>
+        </div>
+      </div>
+
+      <button id="btn-read-aloud" type="button" class="btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9V15H8L13 19V5L8 9H4Z" fill="currentColor"/>
+          <path d="M16.5 8.5C17.8 9.8 17.8 14.2 16.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M19.5 6C22 8.8 22 15.2 19.5 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="txt-read-aloud">Read aloud</span>
+      </button>
+
+      <div class="card">
+        <h3 id="summary-signals-heading">Caught Signals</h3>
+        <div id="summary-signals-list"></div>
+      </div>
+
+      <div class="card">
+        <h3 id="summary-tips-heading">Safety Tips</h3>
+        <ul id="summary-tips-list" class="tips-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- WARNING OVERLAY (Careful = Amber, Danger = Red) -->
+  <div id="warning-overlay" class="warning-overlay" role="alertdialog" aria-modal="true" aria-labelledby="warning-title" aria-describedby="warning-body">
+    <div class="warning-inner">
+      <div id="warning-title" class="warning-huge-title"></div>
+      <div id="warning-body" class="warning-huge-body"></div>
+      <button id="btn-overlay-hangup" type="button" class="btn-overlay-hangup"></button>
+      <button id="btn-overlay-know" type="button" class="btn-overlay-know"></button>
+    </div>
+  </div>
+
+  <!-- FAMILY ALERT SLIDE-UP CARD -->
+  <aside id="family-alert" class="family-alert-card" role="status" aria-live="assertive">
+    <span id="family-alert-badge" class="family-alert-badge">Family Alert</span>
+    <p id="family-alert-text"></p>
+    <button id="btn-dismiss-family-alert" type="button" class="btn-alert-dismiss"></button>
+  </aside>
+
+  <!-- SUPPORTED VOICE COMMANDS MODAL -->
+  <div id="voice-commands-modal" class="voice-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="voice-modal-title">
+    <div class="voice-modal-dialog">
+      <div class="voice-modal-header">
+        <div class="voice-modal-header-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none">
+            <circle cx="9" cy="8" r="3.5" fill="currentColor"/>
+            <path d="M3 19C3 15.7 5.7 13.5 9 13.5C12.3 13.5 15 15.7 15 19" fill="currentColor"/>
+            <path d="M17.5 7.5C19 9 19 12 17.5 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M20 5C22.5 7.8 22.5 13.2 20 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 id="voice-modal-title" class="voice-modal-title">Supported Voice Commands</h2>
+        <button id="btn-voice-modal-top-close" type="button" class="voice-modal-close-icon" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p id="voice-modal-subtitle" class="voice-modal-subtitle"></p>
+
+      <div id="voice-modal-list" class="voice-modal-list"></div>
+
+      <button id="btn-voice-modal-speak" type="button" class="btn-primary">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
+          <path d="M5 11C5 14.9 8.1 18 12 18C15.9 18 19 14.9 19 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 18V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span id="txt-voice-modal-speak">Speak a Command</span>
+      </button>
+
+      <button id="btn-voice-modal-close" type="button" class="btn-secondary">Close</button>
+    </div>
+  </div>
+
+  <!-- EMERGENCY SOS SETTINGS MODAL -->
+  <div id="sos-settings-modal" class="voice-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sos-modal-title">
+    <form id="sos-settings-form" class="voice-modal-dialog">
+      <div class="voice-modal-header">
+        <h2 id="sos-modal-title" class="voice-modal-title">Emergency SOS Settings</h2>
+        <button id="btn-sos-modal-close-icon" type="button" class="voice-modal-close-icon" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <label for="sos-name-input" id="lbl-sos-name" style="font-weight: 700;">Contact Name</label>
+      <input id="sos-name-input" type="text" class="text-input" autocomplete="name" />
+
+      <label for="sos-phone-input" id="lbl-sos-phone" style="font-weight: 700;">Phone Number</label>
+      <input id="sos-phone-input" type="tel" class="text-input" autocomplete="tel" />
+      <div id="sos-phone-error" class="notice-banner error hidden"></div>
+
+      <div id="lbl-sos-action" style="font-weight: 700;">SOS Action</div>
+      <label class="sos-radio-row" for="sos-action-sms">
+        <input id="sos-action-sms" type="radio" name="sos-action" value="sms" checked />
+        <span id="txt-sos-action-sms">Send SOS SMS</span>
+      </label>
+      <label class="sos-radio-row" for="sos-action-call">
+        <input id="sos-action-call" type="radio" name="sos-action" value="call" />
+        <span id="txt-sos-action-call">Call Contact</span>
+      </label>
+
+      <button id="btn-sos-save" type="submit" class="btn-danger">Save Contact</button>
+      <button id="btn-sos-cancel" type="button" class="btn-secondary">Cancel</button>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. ALL UI & SPOKEN TEXT IN ONE TRANSLATIONS OBJECT (EN & HI ONLY)
+      // =========================================================================
+      const translations = {
+        en: {
+          appName: 'Savdhan Awaaz',
+          themeLight: 'Light',
+          themeDark: 'Dark',
+          backToHome: '← Back to Home',
+          guardOnTitle: 'Guard is ON',
+          guardOnSub: 'Ready to check calls for scams',
+          startDemoCall: 'Start Demo Call',
+          liveMicMode: 'Live Mic Mode',
+          voiceCommandsBtn: 'Voice commands',
+          voiceCommandsListening: 'Listening... Say a command',
+          voiceCommandsList: 'Say: "start digital arrest", "start bank call", "start courier", "family call", "hang up", or "is this call real".',
+          seeVoiceCommandsBtn: 'See all voice commands',
+          voiceModalTitle: 'Supported Voice Commands',
+          voiceModalSubtitle: 'Tap "Voice commands" on Home or speak during a call:',
+          voiceModalSpeakBtn: 'Speak a Command',
+          voiceModalCloseBtn: 'Close',
+          voiceModalWhenAnytime: 'Use on Home',
+          voiceModalWhenInCall: 'Use during a call',
+          voiceCommandGuide: [
+            { id: 'START_A', phrase: '"Start digital arrest"', desc: 'Starts Demo A: Fake CBI cyber cell threat', duringCallOnly: false },
+            { id: 'START_B', phrase: '"Start bank call" or "Bank KYC"', desc: 'Starts Demo B: Account block & remote app scam', duringCallOnly: false },
+            { id: 'START_C', phrase: '"Start courier"', desc: 'Starts Demo C: Customs parcel & UPI fine scam', duringCallOnly: false },
+            { id: 'START_D', phrase: '"Family call"', desc: 'Starts Demo D: Safe chat with your son', duringCallOnly: false },
+            { id: 'IS_REAL', phrase: '"Is this call real?"', desc: 'Speaks the current call risk verdict aloud', duringCallOnly: true },
+            { id: 'HANG_UP', phrase: '"Hang up" or "End call"', desc: 'Ends the active call and opens the summary', duringCallOnly: true }
+          ],
+          privacyBanner: 'Audio stays on your phone. Nothing is stored or uploaded.',
+          prototypeNote: 'Prototype: on a real phone this would run on-device during calls.',
+          chooseDemoTitle: 'Choose a Demo Call',
+          scenarios: {
+            A: { title: 'Digital Arrest', desc: 'Fake CBI cyber cell threat' },
+            B: { title: 'Bank KYC', desc: 'Account block & remote app trap' },
+            C: { title: 'Courier Fine', desc: 'Customs parcel & UPI demand' },
+            D: { title: 'Family Call (safe)', desc: 'Normal chat with your son' }
+          },
+          liveCallDemoTitle: 'Demo Call',
+          liveCallMicTitle: 'Live Mic Mode',
+          listeningLiveStatus: 'Listening to microphone... Speak as the caller.',
+          pausedStatus: 'Call monitoring paused.',
+          transcriptWaiting: 'Waiting for speech...',
+          manualInputLabel: 'Type what the caller said',
+          manualInputPlaceholder: 'e.g. Tell me your OTP right now',
+          manualSubmitBtn: 'Check Line',
+          pauseBtn: 'Pause',
+          resumeBtn: 'Resume',
+          endCallBtn: 'End call',
+          isCallRealBtn: 'Is this call real?',
+          stressLevelHeading: 'Stress Level',
+          stressLevels: {
+            normal: 'Normal',
+            elevated: 'Elevated',
+            high: 'High Stress'
+          },
+          stressReasons: {
+            none: 'Calm speaking pace',
+            fast_pace: 'Speaking abnormally fast',
+            loud_tense: 'Loud or tense voice detected',
+            pressure_cadence: 'Urgent / pressured tone',
+            fast_and_stressed: 'Fast pace & stressed tone'
+          },
+          stressPaceWaiting: 'Listening to voice pace...',
+          stressPaceUnit: 'WPM',
+          stressCalmAdvice: 'Caller sounds rushed or pressured — take your time.',
+          levels: {
+            safe: 'Safe',
+            careful: 'Careful',
+            danger: 'Danger'
+          },
+          categories: {
+            SECRET_CODE: 'Secret Code (OTP/PIN)',
+            MONEY_REQUEST: 'Money Request',
+            REMOTE_ACCESS: 'Remote Access App',
+            SECRECY: 'Secrecy Pressure',
+            URGENCY: 'Urgency / Fear',
+            FAKE_AUTHORITY: 'Fake Authority'
+          },
+          warnings: {
+            carefulTitle: 'BE CAREFUL!',
+            carefulBody: 'Be careful. This call has scam signs. Do not share any code.',
+            dangerTitle: 'DANGER — SCAM ALERT!',
+            dangerBody: 'Stop. This sounds like a scam. Do not share your OTP. Do not send money. Hang up now.',
+            hangUpBtn: 'Hang up',
+            knowCallerBtn: 'I know this caller'
+          },
+          familyAlertBadge: 'Family Alert Sent',
+          familyAlertText: 'To Rohan: Your mother may be on a scam call. Please call her now. Alert sent.',
+          familyAlertDismiss: 'OK',
+          verdicts: {
+            safe: 'I do not see scam signs so far, but never share your OTP.',
+            careful: 'Be careful. This call has some scam signs.',
+            danger: 'This looks like a scam. Hang up now.'
+          },
+          summaryTitle: 'Call Summary',
+          readAloudBtn: 'Read aloud',
+          signalsHeading: 'Caught Signals',
+          noSignalsText: 'No scam signals were detected in this call.',
+          phrasesLabel: 'Trigger words: ',
+          tipsHeading: '3 Golden Safety Rules',
+          tips: [
+            'Never share your OTP, PIN, CVV, or password with anyone.',
+            'Police, CBI, customs, and banks never ask for money on a call.',
+            'If pressured or scared, hang up and call helpline 1930.'
+          ],
+          recentCallsHeading: 'Recent Calls',
+          noRecentCalls: 'No completed calls yet.',
+          filterAll: 'All',
+          noFilteredCalls: 'No matching calls for this risk level.',
+          statsHeading: 'Last 30 Days Summary',
+          totalCallsLabel: 'Total Calls',
+          noStatsCalls: 'No calls recorded in the last 30 days yet.',
+          errors: {
+            micDenied: 'Microphone permission was denied. You can still type what the caller said below or run a Demo Call.',
+            micUnsupported: 'Voice recognition is not supported in this browser (try Chrome). You can type what the caller said below or run a Demo Call.',
+            unclearSpeech: 'Sorry, I did not catch that. Please say it again.',
+            noActiveCall: 'No call is active right now.',
+            voiceFallbackNotice: 'Hindi voice is not available on this device — using English voice.',
+            heardCommandPrefix: 'Heard: '
+          },
+          emergencySosBtn: 'Emergency SOS',
+          emergencySosSmsSub: 'SMS alert to {name}',
+          emergencySosCallSub: 'Call {name} now',
+          sosCardTitle: 'Emergency SOS Contact',
+          sosEditBtn: 'Edit',
+          sosDialogTitle: 'Emergency SOS Settings',
+          sosNameLabel: 'Contact Name',
+          sosPhoneLabel: 'Phone Number',
+          sosActionLabel: 'SOS Action',
+          sosActionSms: 'Send SOS SMS',
+          sosActionCall: 'Call Contact',
+          sosSaveBtn: 'Save Contact',
+          sosCancelBtn: 'Cancel',
+          sosTriggeredSms: 'Emergency SOS SMS prepared for {name} ({phone}).',
+          sosTriggeredCall: 'Opening emergency call to {name} ({phone})...',
+          sosMessageTemplate: 'SOS from Savdhan Awaaz: I feel unsafe on a call right now (Risk: {risk}, {score}/100). Please call me immediately!',
+          sosInvalidPhoneError: 'Please enter a valid emergency phone number.',
+          transcriptHeading: 'Live Transcript',
+          privacyModeOn: 'Privacy Mode: ON',
+          privacyModeOff: 'Privacy Mode: OFF',
+          privacyTapToReveal: 'Transcript blurred for privacy. Tap to reveal',
+          privacyHideAgain: 'Blur again'
+        },
+        hi: {
+          appName: 'सावधान आवाज़',
+          themeLight: 'लाइट',
+          themeDark: 'डार्क',
+          backToHome: '← होम पर जाएँ',
+          guardOnTitle: 'सुरक्षा चालू है',
+          guardOnSub: 'कॉल में ठगी की जांच के लिए तैयार',
+          startDemoCall: 'डेमो कॉल शुरू करें',
+          liveMicMode: 'लाइव माइक मोड',
+          voiceCommandsBtn: 'बोलकर चलाएँ',
+          voiceCommandsListening: 'सुन रहा हूँ... कमांड बोलिए',
+          voiceCommandsList: 'बोलें: "डिजिटल अरेस्ट", "बैंक कॉल", "कूरियर", "फैमिली कॉल", "फ़ोन काट दो", या "क्या यह कॉल सही है"।',
+          seeVoiceCommandsBtn: 'सभी वॉइस कमांड देखें',
+          voiceModalTitle: 'सभी वॉइस कमांड',
+          voiceModalSubtitle: 'होम पर "बोलकर चलाएँ" दबाएँ या कॉल के दौरान बोलें:',
+          voiceModalSpeakBtn: 'माइक से बोलें',
+          voiceModalCloseBtn: 'बंद करें',
+          voiceModalWhenAnytime: 'होम पर बोलें',
+          voiceModalWhenInCall: 'कॉल के दौरान बोलें',
+          voiceCommandGuide: [
+            { id: 'START_A', phrase: '"डिजिटल अरेस्ट"', desc: 'डेमो A: नकली सीबीआई धमकी कॉल शुरू करता है', duringCallOnly: false },
+            { id: 'START_B', phrase: '"बैंक कॉल" या "बैंक केवाईसी"', desc: 'डेमो B: खाता बंद होने व ऐप डाउनलोड का जाल', duringCallOnly: false },
+            { id: 'START_C', phrase: '"कूरियर"', desc: 'डेमो C: कस्टम पार्सल व यूपीआई जुर्माना कॉल', duringCallOnly: false },
+            { id: 'START_D', phrase: '"फैमिली कॉल"', desc: 'डेमो D: बेटे के साथ सुरक्षित पारिवारिक कॉल', duringCallOnly: false },
+            { id: 'IS_REAL', phrase: '"क्या यह कॉल सही है?"', desc: 'कॉल के दौरान तुरंत सुरक्षा स्थिति बोलकर बताता है', duringCallOnly: true },
+            { id: 'HANG_UP', phrase: '"फ़ोन काट दो" या "कॉल काट दो"', desc: 'चालू कॉल बंद करके सारांश स्क्रीन खोलता है', duringCallOnly: true }
+          ],
+          privacyBanner: 'ऑडियो आपके फ़ोन में ही रहता है। कुछ भी सेव या अपलोड नहीं होता।',
+          prototypeNote: 'प्रोटोटाइप: असली फ़ोन में यह कॉल के दौरान सीधे फ़ोन पर चलेगा।',
+          chooseDemoTitle: 'डेमो कॉल चुनें',
+          scenarios: {
+            A: { title: 'डिजिटल अरेस्ट', desc: 'नकली सीबीआई साइबर सेल की धमकी' },
+            B: { title: 'बैंक केवाईसी', desc: 'खाता बंद होने और ऐप डाउनलोड का जाल' },
+            C: { title: 'कूरियर जुर्माना', desc: 'कस्टम पार्सल और यूपीआई की मांग' },
+            D: { title: 'परिवार की कॉल (सुरक्षित)', desc: 'बेटे के साथ सामान्य बातचीत' }
+          },
+          liveCallDemoTitle: 'डेमो कॉल',
+          liveCallMicTitle: 'लाइव माइक मोड',
+          listeningLiveStatus: 'माइक सुन रहा है... कॉलर की तरह बोलें।',
+          pausedStatus: 'कॉल जांच रोकी गई है।',
+          transcriptWaiting: 'आवाज़ का इंतज़ार है...',
+          manualInputLabel: 'कॉलर ने जो कहा वह लिखें',
+          manualInputPlaceholder: 'जैसे: अभी अपना ओटीपी बताओ',
+          manualSubmitBtn: 'जाँचें',
+          pauseBtn: 'रोकें',
+          resumeBtn: 'जारी रखें',
+          endCallBtn: 'कॉल काटें',
+          isCallRealBtn: 'क्या यह कॉल सही है?',
+          stressLevelHeading: 'तनाव और गति (Stress Level)',
+          stressLevels: {
+            normal: 'सामान्य',
+            elevated: 'तेज़ / तनाव',
+            high: 'बहुत तेज़ / दबाव'
+          },
+          stressReasons: {
+            none: 'सामान्य बोलने की गति',
+            fast_pace: 'कॉलर असामान्य रूप से तेज़ बोल रहा है',
+            loud_tense: 'तेज़ आवाज़ या तनाव के संकेत',
+            pressure_cadence: 'जल्दबाज़ी और दबाव भरा लहजा',
+            fast_and_stressed: 'तेज़ गति और तनावपूर्ण आवाज़'
+          },
+          stressPaceWaiting: 'आवाज़ की गति जाँची जा रही है...',
+          stressPaceUnit: 'शब्द/मिनट',
+          stressCalmAdvice: 'कॉलर जल्दबाज़ी या दबाव डाल रहा है — घबराएँ नहीं।',
+          levels: {
+            safe: 'सुरक्षित',
+            careful: 'सावधान',
+            danger: 'खतरा'
+          },
+          categories: {
+            SECRET_CODE: 'गुप्त कोड (ओटीपी/पिन)',
+            MONEY_REQUEST: 'पैसों की मांग',
+            REMOTE_ACCESS: 'रिमोट कंट्रोल ऐप',
+            SECRECY: 'बात छुपाने का दबाव',
+            URGENCY: 'जल्दबाज़ी / डर',
+            FAKE_AUTHORITY: 'नकली अधिकारी'
+          },
+          warnings: {
+            carefulTitle: 'सावधान!',
+            carefulBody: 'सावधान। इस कॉल में ठगी के संकेत हैं। कोई कोड मत बताइए।',
+            dangerTitle: 'खतरा — ठगी की चेतावनी!',
+            dangerBody: 'रुकिए। यह ठगी लगती है। ओटीपी मत बताइए। पैसे मत भेजिए। फ़ोन काट दीजिए।',
+            hangUpBtn: 'फ़ोन काटें',
+            knowCallerBtn: 'मैं इस कॉलर को जानता हूँ'
+          },
+          familyAlertBadge: 'परिवार को अलर्ट भेजा गया',
+          familyAlertText: 'रोहन को संदेश: आपकी माँ शायद किसी ठगी की कॉल पर हैं। कृपया उन्हें अभी फ़ोन करें। अलर्ट भेज दिया गया है।',
+          familyAlertDismiss: 'ठीक है',
+          verdicts: {
+            safe: 'अभी तक ठगी के संकेत नहीं दिखे हैं, लेकिन कभी अपना ओटीपी मत बताइए।',
+            careful: 'सावधान। इस कॉल में ठगी के कुछ संकेत हैं।',
+            danger: 'यह ठगी लगती है। अभी फ़ोन काट दीजिए।'
+          },
+          summaryTitle: 'कॉल का सारांश',
+          readAloudBtn: 'ज़ोर से पढ़ें',
+          signalsHeading: 'पकड़े गए संकेत',
+          noSignalsText: 'इस कॉल में ठगी का कोई संकेत नहीं मिला।',
+          phrasesLabel: 'संदिग्ध शब्द: ',
+          tipsHeading: 'सुरक्षा के 3 नियम',
+          tips: [
+            'कभी भी अपना ओटीपी, पिन, सीवीवी या पासवर्ड किसी को न बताएं।',
+            'पुलिस, सीबीआई, कस्टम या बैंक कभी भी कॉल पर पैसे नहीं मांगते।',
+            'डर या दबाव लगे तो तुरंत फ़ोन काटें और 1930 पर कॉल करें।'
+          ],
+          recentCallsHeading: 'पिछली कॉल',
+          noRecentCalls: 'अभी तक कोई कॉल दर्ज नहीं हुई है।',
+          filterAll: 'सभी',
+          noFilteredCalls: 'इस श्रेणी में कोई कॉल नहीं मिली।',
+          statsHeading: 'पिछले 30 दिनों का सारांश',
+          totalCallsLabel: 'कुल कॉल',
+          noStatsCalls: 'पिछले 30 दिनों में कोई कॉल दर्ज नहीं हुई है।',
+          errors: {
+            micDenied: 'माइक की अनुमति नहीं मिली। आप नीचे कॉलर की बात लिख सकते हैं या डेमो कॉल चला सकते हैं।',
+            micUnsupported: 'इस ब्राउज़र में वॉइस पहचान उपलब्ध नहीं है (Chrome का उपयोग करें)। आप नीचे लिखकर या डेमो कॉल से जांच कर सकते हैं।',
+            unclearSpeech: 'माफ़ कीजिए, मैं समझ नहीं पाया। कृपया फिर से बोलिए।',
+            noActiveCall: 'अभी कोई कॉल चालू नहीं है।',
+            voiceFallbackNotice: 'इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है — अंग्रेज़ी आवाज़ का उपयोग हो रहा है।',
+            heardCommandPrefix: 'सुना गया: '
+          },
+          emergencySosBtn: 'आपातकालीन SOS',
+          emergencySosSmsSub: '{name} को तुरंत SMS भेजें',
+          emergencySosCallSub: '{name} को अभी कॉल करें',
+          sosCardTitle: 'आपातकालीन SOS संपर्क',
+          sosEditBtn: 'बदलें',
+          sosDialogTitle: 'आपातकालीन SOS सेटिंग्स',
+          sosNameLabel: 'संपर्क का नाम',
+          sosPhoneLabel: 'फ़ोन नंबर',
+          sosActionLabel: 'SOS कार्रवाई',
+          sosActionSms: 'SOS SMS भेजें',
+          sosActionCall: 'फ़ोन कॉल करें',
+          sosSaveBtn: 'सहेजें',
+          sosCancelBtn: 'रद्द करें',
+          sosTriggeredSms: '{name} ({phone}) के लिए आपातकालीन SOS SMS तैयार है।',
+          sosTriggeredCall: '{name} ({phone}) को आपातकालीन कॉल खोली जा रही है...',
+          sosMessageTemplate: 'सावधान आवाज़ SOS: मुझे अभी एक कॉल पर असुरक्षित लग रहा है (स्थिति: {risk}, {score}/100)। कृपया मुझे तुरंत फ़ोन करें!',
+          sosInvalidPhoneError: 'कृपया एक मान्य आपातकालीन फ़ोन नंबर लिखें।',
+          transcriptHeading: 'लाइव बातचीत',
+          privacyModeOn: 'प्राइवेसी मोड: चालू',
+          privacyModeOff: 'प्राइवेसी मोड: बंद',
+          privacyTapToReveal: 'गोपनीयता के लिए टेक्स्ट धुंधला है। देखने के लिए टैप करें',
+          privacyHideAgain: 'फिर धुंधला करें'
+        }
+      };
+
+      // =========================================================================
+      // 2. EXACT DEMO SCRIPTS (2.5 seconds apart)
+      // =========================================================================
+      const DEMO_SCRIPTS = {
+        A: {
+          en: [
+            'Hello, I am calling from the CBI cyber cell.',
+            'A parcel in your name has illegal items. You are under digital arrest.',
+            'Do not disconnect the call and do not tell anyone, even your family.',
+            'Transfer a verification amount to a safe account immediately.',
+            'Tell me the OTP you just received. This is your last warning.'
+          ],
+          hi: [
+            'नमस्ते, मैं सीबीआई साइबर सेल से बोल रहा हूँ।',
+            'आपके नाम के पार्सल में गैरकानूनी सामान मिला है। आप डिजिटल अरेस्ट में हैं।',
+            'कॉल मत काटना और किसी को नहीं बताना, परिवार को भी नहीं।',
+            'अपना नाम साफ़ करने के लिए सुरक्षित खाता में पैसे ट्रांसफर करो।',
+            'जो ओटीपी आया है वो बताओ, यह आखिरी चेतावनी है।'
+          ]
+        },
+        B: {
+          en: [
+            'I am a bank officer calling from head office.',
+            'Your KYC has expired and your account will be blocked today.',
+            'Please install this quick support app so I can help you.',
+            'Now tell me the OTP and your card PIN.'
+          ],
+          hi: [
+            'नमस्ते, मैं बैंक अधिकारी बोल रहा हूँ, हेड ऑफिस से।',
+            'आपका केवाईसी खत्म हो गया है, आपका खाता बंद हो जाएगा, आज ही।',
+            'यह क्विक सपोर्ट ऐप डाउनलोड कीजिए ताकि मैं मदद कर सकूँ।',
+            'अब ओटीपी और कार्ड का पिन बताइए।'
+          ]
+        },
+        C: {
+          en: [
+            'This is the courier company. Your parcel is stuck at customs.',
+            'You must pay the fine of 4,500 rupees by UPI right now.',
+            'Send money to this number and keep this confidential.'
+          ],
+          hi: [
+            'यह कूरियर कंपनी से कॉल है। आपका पार्सल कस्टम में फँसा है।',
+            'आपको अभी यूपीआई से जुर्माना भरना होगा, साढ़े चार हज़ार रुपये।',
+            'इस नंबर पर पैसे भेजो और किसी को मत बताना।'
+          ]
+        },
+        D: {
+          en: [
+            'Hello Mummy, how are you?',
+            'I will come home on Sunday. What should we cook for dinner?',
+            'Bring some sweets from the market. Take care, bye.'
+          ],
+          hi: [
+            'हेलो मम्मी, कैसी हो?',
+            'मैं रविवार को घर आऊँगा। रात के खाने में क्या बनाएँ?',
+            'बाज़ार से मिठाई ले आना। अपना ध्यान रखना, बाय।'
+          ]
+        }
+      };
+
+      // =========================================================================
+      // 3. RULE-BASED ON-DEVICE DETECTION ENGINE
+      // =========================================================================
+      const DETECTION_RULES = [
+        {
+          id: 'SECRET_CODE',
+          points: 40,
+          latin: ['otp', 'o t p', 'pin', 'cvv', 'password'],
+          devanagari: ['ओटीपी', 'ओ टी पी', 'पिन', 'पासवर्ड']
+        },
+        {
+          id: 'MONEY_REQUEST',
+          points: 35,
+          latin: ['transfer', 'send money', 'pay the fine', 'fine', 'upi', 'safe account', 'verification amount'],
+          devanagari: ['पैसे भेजो', 'जुर्माना', 'ट्रांसफर', 'सुरक्षित खाता', 'यूपीआई']
+        },
+        {
+          id: 'REMOTE_ACCESS',
+          points: 35,
+          latin: ['install this', 'quick support', 'anydesk', 'teamviewer', 'screen share'],
+          devanagari: ['ऐप डाउनलोड', 'स्क्रीन शेयर']
+        },
+        {
+          id: 'SECRECY',
+          points: 30,
+          latin: ["don't tell anyone", 'keep this confidential', 'do not disconnect'],
+          devanagari: ['किसी को नहीं बताना', 'किसी को मत बताना', 'कॉल मत काटना']
+        },
+        {
+          id: 'URGENCY',
+          points: 25,
+          latin: ['blocked', 'arrest', 'last warning', 'immediately', 'right now', 'today'],
+          devanagari: ['अभी', 'आज ही', 'खाता बंद', 'अरेस्ट', 'गिरफ्तार', 'आखिरी चेतावनी']
+        },
+        {
+          id: 'FAKE_AUTHORITY',
+          points: 20,
+          latin: ['police', 'cbi', 'customs', 'bank officer', 'courier company'],
+          devanagari: ['पुलिस', 'सीबीआई', 'कस्टम', 'बैंक अधिकारी', 'कूरियर']
+        }
+      ];
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      // Precompile Latin word-boundary regexes
+      const COMPILED_RULES = DETECTION_RULES.map(rule => ({
+        id: rule.id,
+        points: rule.points,
+        latinRegexes: rule.latin.map(kw => ({
+          kw,
+          regex: new RegExp('\\b' + escapeRegex(kw).replace(/\s+/g, '\\s+') + '\\b', 'gi')
+        })),
+        devanagari: rule.devanagari
+      }));
+
+      function analyzeLine(text) {
+        const lower = text.toLowerCase();
+        const matches = []; // { categoryId, points, phrase, start, end }
+
+        for (const rule of COMPILED_RULES) {
+          for (const item of rule.latinRegexes) {
+            item.regex.lastIndex = 0;
+            let m;
+            while ((m = item.regex.exec(lower)) !== null) {
+              matches.push({
+                categoryId: rule.id,
+                points: rule.points,
+                phrase: text.slice(m.index, m.index + m[0].length),
+                start: m.index,
+                end: m.index + m[0].length
+              });
+              if (m.index === item.regex.lastIndex) item.regex.lastIndex++;
+            }
+          }
+          for (const kw of rule.devanagari) {
+            let searchFrom = 0;
+            while (searchFrom < lower.length) {
+              const idx = lower.indexOf(kw, searchFrom);
+              if (idx === -1) break;
+              matches.push({
+                categoryId: rule.id,
+                points: rule.points,
+                phrase: text.slice(idx, idx + kw.length),
+                start: idx,
+                end: idx + kw.length
+              });
+              searchFrom = idx + kw.length;
+            }
+          }
+        }
+
+        return matches;
+      }
+
+      function computeRiskLevel(score) {
+        if (score >= 70) return 'danger';
+        if (score >= 30) return 'careful';
+        return 'safe';
+      }
+
+      function mergeIntervals(matches) {
+        if (!matches.length) return [];
+        const sorted = matches
+          .map(m => ({ start: m.start, end: m.end }))
+          .sort((a, b) => a.start - b.start || b.end - a.end);
+        const merged = [sorted[0]];
+        for (let i = 1; i < sorted.length; i++) {
+          const prev = merged[merged.length - 1];
+          const curr = sorted[i];
+          if (curr.start <= prev.end) {
+            prev.end = Math.max(prev.end, curr.end);
+          } else {
+            merged.push(curr);
+          }
+        }
+        return merged;
+      }
+
+      // =========================================================================
+      // 4. APPLICATION STATE
+      // =========================================================================
+      const THEME_STORAGE_KEY = 'savdhan_awaaz_dark_theme_v1';
+      const PRIVACY_STORAGE_KEY = 'savdhan_awaaz_privacy_mode_v1';
+      const SOS_STORAGE_KEY = 'savdhan_awaaz_sos_v1';
+
+      function loadDarkThemePreference() {
+        try {
+          if (typeof localStorage === 'undefined') return false;
+          return localStorage.getItem(THEME_STORAGE_KEY) === 'true';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function loadPrivacyModePreference() {
+        try {
+          if (typeof localStorage === 'undefined') return false;
+          return localStorage.getItem(PRIVACY_STORAGE_KEY) === 'true';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function loadSosConfig() {
+        const fallback = { name: 'Rohan', phone: '+91 98765 43210', action: 'sms' };
+        try {
+          if (typeof localStorage === 'undefined') return fallback;
+          const raw = localStorage.getItem(SOS_STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return fallback;
+          return {
+            name: (typeof parsed.name === 'string' && parsed.name.trim()) ? parsed.name.trim() : 'Rohan',
+            phone: (typeof parsed.phone === 'string' && parsed.phone.trim()) ? parsed.phone.trim() : '+91 98765 43210',
+            action: parsed.action === 'call' ? 'call' : 'sms'
+          };
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      const state = {
+        lang: 'en',
+        isDarkTheme: loadDarkThemePreference(),
+        isPrivacyMode: loadPrivacyModePreference(),
+        isTranscriptRevealed: false,
+        hasInterimSpeech: false,
+        sosConfig: loadSosConfig(),
+        lastSosUri: null,
+        showSosModal: false,
+        currentScreen: 'home',
+        historyFilter: 'all',
+        callSessionId: 0,
+        isCallActive: false,
+        callMode: null, // 'demo' | 'mic'
+        scenarioId: null, // 'A' | 'B' | 'C' | 'D' | null
+        demoIndex: 0,
+        demoTimer: null,
+        clockTimer: null,
+        elapsedSeconds: 0,
+        paused: false,
+        score: 0,
+        level: 'safe',
+        caughtCategories: {}, // { [categoryId]: { points, phrases: [] } }
+        transcript: [], // { text, matches }
+        carefulShown: false,
+        dangerShown: false,
+        familyAlertShown: false,
+        warningsMuted: false,
+        isSpeakingWarning: false,
+        voiceRetryCount: 0,
+        homeRecognition: null,
+        isHomeListening: false,
+        showVoiceCommandsModal: false,
+        liveRecognition: null,
+        shouldKeepLiveMic: false,
+        liveRestartTimer: null,
+        audioContext: null,
+        audioAnalyser: null,
+        audioStream: null,
+        audioRafTimer: null,
+        speechStartMs: 0,
+        lastManualLineAtMs: 0,
+        peakUtteranceEnergy: 0,
+        recentEnergySamples: [],
+        stress: {
+          score: 0,
+          level: 'normal',
+          wpm: 0,
+          voiceEnergy: 0,
+          isFastSpeech: false,
+          isVoiceStressed: false,
+          reason: 'none'
+        },
+        stats: {
+          carefulSpokenCount: 0,
+          dangerSpokenCount: 0,
+          familyAlertCount: 0
+        }
+      };
+
+      // =========================================================================
+      // 5. DOM REFERENCES
+      // =========================================================================
+      const dom = {
+        voiceFallbackNotice: document.getElementById('voice-fallback-notice'),
+        screens: {
+          home: document.getElementById('screen-home'),
+          scenarios: document.getElementById('screen-scenarios'),
+          call: document.getElementById('screen-call'),
+          summary: document.getElementById('screen-summary')
+        },
+        btnLangEn: document.getElementById('btn-lang-en'),
+        btnLangHi: document.getElementById('btn-lang-hi'),
+        btnThemeLight: document.getElementById('btn-theme-light'),
+        btnThemeDark: document.getElementById('btn-theme-dark'),
+        txtThemeLight: document.getElementById('txt-theme-light'),
+        txtThemeDark: document.getElementById('txt-theme-dark'),
+        homeTitle: document.getElementById('home-title'),
+        guardBadgeTitle: document.getElementById('guard-badge-title'),
+        guardBadgeSub: document.getElementById('guard-badge-sub'),
+        btnStartDemo: document.getElementById('btn-start-demo'),
+        txtStartDemo: document.getElementById('txt-start-demo'),
+        btnLiveMic: document.getElementById('btn-live-mic'),
+        txtLiveMic: document.getElementById('txt-live-mic'),
+        btnVoiceCmd: document.getElementById('btn-voice-cmd'),
+        txtVoiceCmdBtn: document.getElementById('txt-voice-cmd-btn'),
+        txtVoiceCmdList: document.getElementById('txt-voice-cmd-list'),
+        btnOpenVoiceGuide: document.getElementById('btn-open-voice-guide'),
+        txtOpenVoiceGuide: document.getElementById('txt-open-voice-guide'),
+        voiceCommandsModal: document.getElementById('voice-commands-modal'),
+        voiceModalTitle: document.getElementById('voice-modal-title'),
+        voiceModalSubtitle: document.getElementById('voice-modal-subtitle'),
+        voiceModalList: document.getElementById('voice-modal-list'),
+        btnVoiceModalTopClose: document.getElementById('btn-voice-modal-top-close'),
+        btnVoiceModalSpeak: document.getElementById('btn-voice-modal-speak'),
+        txtVoiceModalSpeak: document.getElementById('txt-voice-modal-speak'),
+        btnVoiceModalClose: document.getElementById('btn-voice-modal-close'),
+        homeVoiceFeedback: document.getElementById('home-voice-feedback'),
+        homeFallbackTaps: document.getElementById('home-fallback-taps'),
+        quickTapA: document.getElementById('quick-tap-a'),
+        quickTapB: document.getElementById('quick-tap-b'),
+        quickTapC: document.getElementById('quick-tap-c'),
+        quickTapD: document.getElementById('quick-tap-d'),
+        txtPrivacyBanner: document.getElementById('txt-privacy-banner'),
+        txtPrototypeNote: document.getElementById('txt-prototype-note'),
+        homeHistoryHeading: document.getElementById('home-history-heading'),
+        homeHistoryContainer: document.getElementById('home-history-container'),
+        lblFilterAll: document.getElementById('lbl-filter-all'),
+        lblFilterSafe: document.getElementById('lbl-filter-safe'),
+        lblFilterCareful: document.getElementById('lbl-filter-careful'),
+        lblFilterDanger: document.getElementById('lbl-filter-danger'),
+        homeStatsHeading: document.getElementById('home-stats-heading'),
+        homeStatsChart: document.getElementById('home-stats-chart'),
+        scenariosTitle: document.getElementById('scenarios-title'),
+        scTitles: {
+          A: document.getElementById('txt-sc-a-title'),
+          B: document.getElementById('txt-sc-b-title'),
+          C: document.getElementById('txt-sc-c-title'),
+          D: document.getElementById('txt-sc-d-title')
+        },
+        scDescs: {
+          A: document.getElementById('txt-sc-a-desc'),
+          B: document.getElementById('txt-sc-b-desc'),
+          C: document.getElementById('txt-sc-c-desc'),
+          D: document.getElementById('txt-sc-d-desc')
+        },
+        callTimer: document.getElementById('call-timer'),
+        callModeTitle: document.getElementById('call-mode-title'),
+        riskCard: document.getElementById('risk-card'),
+        riskLevelText: document.getElementById('risk-level-text'),
+        riskScoreText: document.getElementById('risk-score-text'),
+        meterFill: document.getElementById('meter-fill'),
+        signalChips: document.getElementById('signal-chips'),
+        stressCard: document.getElementById('stress-card'),
+        stressTitleText: document.getElementById('stress-title-text'),
+        stressLevelBadge: document.getElementById('stress-level-badge'),
+        stressMeterFill: document.getElementById('stress-meter-fill'),
+        stressDetailText: document.getElementById('stress-detail-text'),
+        stressAdviceText: document.getElementById('stress-advice-text'),
+        callMicNotice: document.getElementById('call-mic-notice'),
+        callVerdictBanner: document.getElementById('call-verdict-banner'),
+        transcriptHeading: document.getElementById('transcript-heading'),
+        btnPrivacyMode: document.getElementById('btn-privacy-mode'),
+        txtPrivacyMode: document.getElementById('txt-privacy-mode'),
+        btnPrivacyRehide: document.getElementById('btn-privacy-rehide'),
+        transcriptPrivacyOverlay: document.getElementById('transcript-privacy-overlay'),
+        txtPrivacyTapReveal: document.getElementById('txt-privacy-tap-reveal'),
+        transcriptBox: document.getElementById('transcript-box'),
+        transcriptEmpty: document.getElementById('transcript-empty'),
+        manualInputForm: document.getElementById('manual-input-form'),
+        lblManualInput: document.getElementById('lbl-manual-input'),
+        manualCallerInput: document.getElementById('manual-caller-input'),
+        btnManualSubmit: document.getElementById('btn-manual-submit'),
+        btnPauseResume: document.getElementById('btn-pause-resume'),
+        btnEndCall: document.getElementById('btn-end-call'),
+        btnIsCallReal: document.getElementById('btn-is-call-real'),
+        txtIsCallReal: document.getElementById('txt-is-call-real'),
+        summaryTitle: document.getElementById('summary-title'),
+        summaryRiskCard: document.getElementById('summary-risk-card'),
+        summaryLevelText: document.getElementById('summary-level-text'),
+        summaryScoreText: document.getElementById('summary-score-text'),
+        btnReadAloud: document.getElementById('btn-read-aloud'),
+        txtReadAloud: document.getElementById('txt-read-aloud'),
+        summarySignalsHeading: document.getElementById('summary-signals-heading'),
+        summarySignalsList: document.getElementById('summary-signals-list'),
+        summaryTipsHeading: document.getElementById('summary-tips-heading'),
+        summaryTipsList: document.getElementById('summary-tips-list'),
+        warningOverlay: document.getElementById('warning-overlay'),
+        warningTitle: document.getElementById('warning-title'),
+        warningBody: document.getElementById('warning-body'),
+        btnOverlayHangup: document.getElementById('btn-overlay-hangup'),
+        btnOverlayKnow: document.getElementById('btn-overlay-know'),
+        familyAlert: document.getElementById('family-alert'),
+        familyAlertBadge: document.getElementById('family-alert-badge'),
+        familyAlertText: document.getElementById('family-alert-text'),
+        btnDismissFamilyAlert: document.getElementById('btn-dismiss-family-alert'),
+        homeSosHeading: document.getElementById('home-sos-heading'),
+        btnEditSos: document.getElementById('btn-edit-sos'),
+        homeSosContactLine: document.getElementById('home-sos-contact-line'),
+        homeSosModePill: document.getElementById('home-sos-mode-pill'),
+        callSosBanner: document.getElementById('call-sos-banner'),
+        btnEmergencySos: document.getElementById('btn-emergency-sos'),
+        txtEmergencySos: document.getElementById('txt-emergency-sos'),
+        txtEmergencySosSub: document.getElementById('txt-emergency-sos-sub'),
+        btnEmergencySosAlt: document.getElementById('btn-emergency-sos-alt'),
+        sosSettingsModal: document.getElementById('sos-settings-modal'),
+        sosSettingsForm: document.getElementById('sos-settings-form'),
+        sosModalTitle: document.getElementById('sos-modal-title'),
+        btnSosModalCloseIcon: document.getElementById('btn-sos-modal-close-icon'),
+        lblSosName: document.getElementById('lbl-sos-name'),
+        sosNameInput: document.getElementById('sos-name-input'),
+        lblSosPhone: document.getElementById('lbl-sos-phone'),
+        sosPhoneInput: document.getElementById('sos-phone-input'),
+        sosPhoneError: document.getElementById('sos-phone-error'),
+        lblSosAction: document.getElementById('lbl-sos-action'),
+        sosActionSms: document.getElementById('sos-action-sms'),
+        txtSosActionSms: document.getElementById('txt-sos-action-sms'),
+        sosActionCall: document.getElementById('sos-action-call'),
+        txtSosActionCall: document.getElementById('txt-sos-action-call'),
+        btnSosSave: document.getElementById('btn-sos-save'),
+        btnSosCancel: document.getElementById('btn-sos-cancel')
+      };
+
+      // =========================================================================
+      // 6. SPEECH SYNTHESIS (WITH HINDI VOICE FALLBACK TO ENGLISH)
+      // =========================================================================
+      let cachedVoices = [];
+      function refreshVoices() {
+        if (!('speechSynthesis' in window)) return;
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+        updateVoiceFallbackNotice();
+      }
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        if (typeof window.speechSynthesis.addEventListener === 'function') {
+          window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+        } else {
+          window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+      }
+
+      function hasHindiVoice() {
+        if (!cachedVoices.length) return true; // Voices not loaded yet; don't show premature warning
+        return cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
+      }
+
+      function updateVoiceFallbackNotice() {
+        const t = translations[state.lang];
+        if (state.lang === 'hi' && cachedVoices.length > 0 && !hasHindiVoice()) {
+          dom.voiceFallbackNotice.textContent = t.errors.voiceFallbackNotice;
+          dom.voiceFallbackNotice.classList.remove('hidden');
+        } else {
+          dom.voiceFallbackNotice.classList.add('hidden');
+        }
+      }
+
+      function cancelSpeech() {
+        state.isSpeakingWarning = false;
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (_) {}
+        }
+      }
+
+      function speakText(textEn, textHi, options = {}) {
+        const { isWarning = false, forceCancel = true } = options;
+        if (!('speechSynthesis' in window)) return;
+
+        if (!forceCancel && state.isSpeakingWarning && window.speechSynthesis.speaking) {
+          return;
+        }
+
+        if (forceCancel) {
+          cancelSpeech();
+        }
+
+        let speakLang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+        let textToSpeak = state.lang === 'hi' ? (textHi || textEn) : (textEn || textHi);
+
+        // Fallback to English if Hindi voice is missing once voices are loaded
+        if (state.lang === 'hi' && cachedVoices.length > 0 && !hasHindiVoice()) {
+          speakLang = 'en-IN';
+          textToSpeak = textEn || textHi;
+          updateVoiceFallbackNotice();
+        }
+
+        if (!textToSpeak) return;
+
+        try {
+          const utter = new SpeechSynthesisUtterance(textToSpeak);
+          utter.lang = speakLang;
+          utter.rate = 0.95;
+          utter.pitch = 1.0;
+
+          const matchingVoice = cachedVoices.find(v =>
+            v.lang && v.lang.toLowerCase().startsWith(speakLang.slice(0, 2).toLowerCase())
+          );
+          if (matchingVoice) utter.voice = matchingVoice;
+
+          state.isSpeakingWarning = isWarning;
+          utter.onend = () => {
+            if (isWarning) state.isSpeakingWarning = false;
+          };
+          utter.onerror = () => {
+            if (isWarning) state.isSpeakingWarning = false;
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          state.isSpeakingWarning = false;
+        }
+      }
+
+      // =========================================================================
+      // 7. TRANSLATION & UI RENDERING
+      // =========================================================================
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.isDarkTheme ? 'dark' : 'light');
+        dom.btnThemeLight.classList.toggle('active', !state.isDarkTheme);
+        dom.btnThemeDark.classList.toggle('active', state.isDarkTheme);
+        dom.btnThemeLight.setAttribute('aria-pressed', String(!state.isDarkTheme));
+        dom.btnThemeDark.setAttribute('aria-pressed', String(state.isDarkTheme));
+      }
+
+      function setDarkTheme(enabled) {
+        state.isDarkTheme = Boolean(enabled);
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(THEME_STORAGE_KEY, String(state.isDarkTheme));
+          }
+        } catch (_) {}
+        applyTheme();
+      }
+
+      function applyTranslations() {
+        const t = translations[state.lang];
+        document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
+
+        dom.btnLangEn.classList.toggle('active', state.lang === 'en');
+        dom.btnLangHi.classList.toggle('active', state.lang === 'hi');
+        dom.txtThemeLight.textContent = t.themeLight;
+        dom.txtThemeDark.textContent = t.themeDark;
+        applyTheme();
+
+        document.querySelectorAll('.txt-back-home').forEach(el => {
+          el.textContent = t.backToHome;
+        });
+
+        dom.homeTitle.textContent = t.appName;
+        dom.guardBadgeTitle.textContent = t.guardOnTitle;
+        dom.guardBadgeSub.textContent = t.guardOnSub;
+        dom.txtStartDemo.textContent = t.startDemoCall;
+        dom.txtLiveMic.textContent = t.liveMicMode;
+        dom.txtVoiceCmdBtn.textContent = state.isHomeListening ? t.voiceCommandsListening : t.voiceCommandsBtn;
+        dom.txtVoiceCmdList.textContent = t.voiceCommandsList;
+        dom.txtOpenVoiceGuide.textContent = t.seeVoiceCommandsBtn;
+        dom.voiceModalTitle.textContent = t.voiceModalTitle;
+        dom.voiceModalSubtitle.textContent = t.voiceModalSubtitle;
+        dom.txtVoiceModalSpeak.textContent = t.voiceModalSpeakBtn;
+        dom.btnVoiceModalClose.textContent = t.voiceModalCloseBtn;
+        dom.btnVoiceModalTopClose.setAttribute('aria-label', t.voiceModalCloseBtn);
+        renderVoiceCommandsModal();
+
+        dom.quickTapA.textContent = 'A: ' + t.scenarios.A.title;
+        dom.quickTapB.textContent = 'B: ' + t.scenarios.B.title;
+        dom.quickTapC.textContent = 'C: ' + t.scenarios.C.title;
+        dom.quickTapD.textContent = 'D: ' + t.scenarios.D.title;
+
+        dom.txtPrivacyBanner.textContent = t.privacyBanner;
+        dom.txtPrototypeNote.textContent = t.prototypeNote;
+        dom.homeHistoryHeading.textContent = t.recentCallsHeading;
+        dom.lblFilterAll.textContent = t.filterAll;
+        dom.lblFilterSafe.textContent = t.levels.safe;
+        dom.lblFilterCareful.textContent = t.levels.careful;
+        dom.lblFilterDanger.textContent = t.levels.danger;
+        dom.homeStatsHeading.textContent = t.statsHeading;
+
+        dom.scenariosTitle.textContent = t.chooseDemoTitle;
+        for (const id of ['A', 'B', 'C', 'D']) {
+          dom.scTitles[id].textContent = t.scenarios[id].title;
+          dom.scDescs[id].textContent = t.scenarios[id].desc;
+        }
+
+        if (state.callMode === 'demo' && state.scenarioId) {
+          dom.callModeTitle.textContent = `${t.liveCallDemoTitle}: ${t.scenarios[state.scenarioId].title}`;
+        } else {
+          dom.callModeTitle.textContent = t.liveCallMicTitle;
+        }
+
+        dom.lblManualInput.textContent = t.manualInputLabel;
+        dom.manualCallerInput.placeholder = t.manualInputPlaceholder;
+        dom.btnManualSubmit.textContent = t.manualSubmitBtn;
+        dom.btnPauseResume.textContent = state.paused ? t.resumeBtn : t.pauseBtn;
+        dom.btnEndCall.textContent = t.endCallBtn;
+        dom.txtIsCallReal.textContent = t.isCallRealBtn;
+        dom.transcriptEmpty.textContent = t.transcriptWaiting;
+
+        dom.familyAlertBadge.textContent = t.familyAlertBadge;
+        dom.familyAlertText.textContent = t.familyAlertText;
+        dom.btnDismissFamilyAlert.textContent = t.familyAlertDismiss;
+
+        dom.summaryTitle.textContent = t.summaryTitle;
+        dom.txtReadAloud.textContent = t.readAloudBtn;
+        dom.summarySignalsHeading.textContent = t.signalsHeading;
+        dom.summaryTipsHeading.textContent = t.tipsHeading;
+
+        renderSosUi();
+        renderPrivacyModeUi();
+
+        updateVoiceFallbackNotice();
+        renderCallHistory();
+        render30DayStatsChart();
+        renderRiskMeter();
+        renderStressCard();
+        renderSummary();
+      }
+
+      const HISTORY_STORAGE_KEY = 'savdhan_awaaz_call_history_v1';
+      const STATS_30D_STORAGE_KEY = 'savdhan_awaaz_call_stats_30d_v1';
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+      function loadCallHistory() {
+        try {
+          if (typeof localStorage === 'undefined') return [];
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed
+            .filter(item => item && typeof item.timestamp === 'number' && ['safe', 'careful', 'danger'].includes(item.level))
+            .slice(0, 5);
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCompletedCallToHistory(level) {
+        try {
+          if (typeof localStorage === 'undefined') return;
+          const validLevel = ['safe', 'careful', 'danger'].includes(level) ? level : 'safe';
+          const now = Date.now();
+          const current = loadCallHistory();
+          const updated = [{ timestamp: now, level: validLevel }, ...current].slice(0, 5);
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(updated));
+        } catch (_) {}
+      }
+
+      function load30DayCalls() {
+        try {
+          if (typeof localStorage === 'undefined') return [];
+          const cutoff = Date.now() - THIRTY_DAYS_MS;
+          const raw = localStorage.getItem(STATS_30D_STORAGE_KEY);
+          let list = [];
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) list = parsed;
+          } else {
+            // Backfill from recent history if 30-day log has not been created yet
+            list = loadCallHistory();
+          }
+          return list.filter(
+            item => item && typeof item.timestamp === 'number' && item.timestamp >= cutoff && ['safe', 'careful', 'danger'].includes(item.level)
+          );
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCallTo30DayStats(level) {
+        try {
+          if (typeof localStorage === 'undefined') return;
+          const validLevel = ['safe', 'careful', 'danger'].includes(level) ? level : 'safe';
+          const current = load30DayCalls();
+          const updated = [{ timestamp: Date.now(), level: validLevel }, ...current];
+          localStorage.setItem(STATS_30D_STORAGE_KEY, JSON.stringify(updated));
+        } catch (_) {}
+      }
+
+      function get30DayRiskStats() {
+        const calls = load30DayCalls();
+        const stats = { total: calls.length, safe: 0, careful: 0, danger: 0 };
+        for (const c of calls) {
+          if (c.level === 'safe') stats.safe += 1;
+          else if (c.level === 'careful') stats.careful += 1;
+          else if (c.level === 'danger') stats.danger += 1;
+        }
+        return stats;
+      }
+
+      function render30DayStatsChart() {
+        const t = translations[state.lang];
+        const stats = get30DayRiskStats();
+        dom.homeStatsChart.innerHTML = '';
+        dom.homeStatsChart.setAttribute(
+          'aria-label',
+          `${t.statsHeading}: ${t.totalCallsLabel} ${stats.total}, ${t.levels.danger} ${stats.danger}, ${t.levels.careful} ${stats.careful}, ${t.levels.safe} ${stats.safe}`
+        );
+
+        if (!stats.total) {
+          const empty = document.createElement('p');
+          empty.className = 'history-empty';
+          empty.textContent = t.noStatsCalls;
+          dom.homeStatsChart.appendChild(empty);
+          return;
+        }
+
+        // Stacked breakdown bar (Safe / Careful / Danger share of Total)
+        const stacked = document.createElement('div');
+        stacked.className = 'stats-stacked-track';
+        for (const segInfo of [
+          { cls: 'seg-danger', count: stats.danger },
+          { cls: 'seg-careful', count: stats.careful },
+          { cls: 'seg-safe', count: stats.safe }
+        ]) {
+          if (segInfo.count > 0) {
+            const seg = document.createElement('div');
+            seg.className = `stats-seg ${segInfo.cls}`;
+            seg.style.width = `${(segInfo.count / stats.total) * 100}%`;
+            stacked.appendChild(seg);
+          }
+        }
+        dom.homeStatsChart.appendChild(stacked);
+
+        // Bar comparison rows: Total Calls vs Danger / Careful / Safe
+        const barsWrap = document.createElement('div');
+        barsWrap.className = 'stats-bars';
+        barsWrap.style.marginTop = '12px';
+
+        const rows = [
+          { label: t.totalCallsLabel, count: stats.total, cls: 'bar-total' },
+          { label: t.levels.danger, count: stats.danger, cls: 'bar-danger' },
+          { label: t.levels.careful, count: stats.careful, cls: 'bar-careful' },
+          { label: t.levels.safe, count: stats.safe, cls: 'bar-safe' }
+        ];
+
+        for (const row of rows) {
+          const rowEl = document.createElement('div');
+          rowEl.className = 'stats-bar-row';
+
+          const meta = document.createElement('div');
+          meta.className = 'stats-bar-meta';
+
+          const lbl = document.createElement('span');
+          lbl.textContent = row.label;
+
+          const val = document.createElement('span');
+          val.textContent = String(row.count);
+
+          meta.appendChild(lbl);
+          meta.appendChild(val);
+
+          const track = document.createElement('div');
+          track.className = 'stats-bar-track';
+
+          const fill = document.createElement('div');
+          fill.className = `stats-bar-fill ${row.cls}`;
+          fill.style.width = `${(row.count / stats.total) * 100}%`;
+
+          track.appendChild(fill);
+          rowEl.appendChild(meta);
+          rowEl.appendChild(track);
+          barsWrap.appendChild(rowEl);
+        }
+
+        dom.homeStatsChart.appendChild(barsWrap);
+      }
+
+      function formatHistoryDate(timestamp) {
+        const locale = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+        try {
+          return new Intl.DateTimeFormat(locale, {
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(new Date(timestamp));
+        } catch (_) {
+          return new Date(timestamp).toLocaleString();
+        }
+      }
+
+      function renderCallHistory() {
+        const t = translations[state.lang];
+        const history = loadCallHistory();
+        const activeFilter = state.historyFilter || 'all';
+        const filtered = activeFilter === 'all'
+          ? history
+          : history.filter(item => item.level === activeFilter);
+
+        dom.homeHistoryContainer.innerHTML = '';
+
+        if (!history.length) {
+          const empty = document.createElement('p');
+          empty.className = 'history-empty';
+          empty.textContent = t.noRecentCalls;
+          dom.homeHistoryContainer.appendChild(empty);
+          return;
+        }
+
+        if (!filtered.length) {
+          const empty = document.createElement('p');
+          empty.className = 'history-empty';
+          empty.textContent = t.noFilteredCalls;
+          dom.homeHistoryContainer.appendChild(empty);
+          return;
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'history-list';
+        for (const item of filtered) {
+          const li = document.createElement('li');
+          li.className = 'history-item';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'history-date';
+          dateSpan.textContent = formatHistoryDate(item.timestamp);
+
+          const badge = document.createElement('span');
+          badge.className = `history-badge level-${item.level}`;
+          badge.textContent = t.levels[item.level];
+
+          li.appendChild(dateSpan);
+          li.appendChild(badge);
+          ul.appendChild(li);
+        }
+        dom.homeHistoryContainer.appendChild(ul);
+      }
+
+      function showScreen(name) {
+        state.currentScreen = name;
+        for (const key of Object.keys(dom.screens)) {
+          dom.screens[key].classList.toggle('active', key === name);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function formatTimer(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function renderRiskMeter() {
+        const t = translations[state.lang];
+        const lvl = state.level;
+        dom.riskCard.classList.remove('level-careful', 'level-danger');
+        if (lvl === 'careful') dom.riskCard.classList.add('level-careful');
+        if (lvl === 'danger') dom.riskCard.classList.add('level-danger');
+
+        dom.riskLevelText.textContent = t.levels[lvl];
+        dom.riskScoreText.textContent = `${state.score} / 100`;
+        dom.meterFill.style.width = `${state.score}%`;
+
+        dom.signalChips.innerHTML = '';
+        for (const catId of Object.keys(state.caughtCategories)) {
+          const chip = document.createElement('span');
+          chip.className = 'signal-chip';
+          chip.textContent = `${t.categories[catId]} (+${state.caughtCategories[catId].points})`;
+          dom.signalChips.appendChild(chip);
+        }
+      }
+
+      function computeStressLevel(score) {
+        if (score >= 70) return 'high';
+        if (score >= 35) return 'elevated';
+        return 'normal';
+      }
+
+      function pacePointsForWpm(wpm, isFast) {
+        if (wpm <= 0) return 0;
+        if (wpm >= 195) return 55;
+        if (wpm >= 175) return 42;
+        if (isFast) return 32;
+        if (wpm >= 145) return 16;
+        return 8;
+      }
+
+      function determineStressReason(isFast, isLoudOrTense, hasPressure) {
+        if (isFast && (isLoudOrTense || hasPressure)) return 'fast_and_stressed';
+        if (isFast) return 'fast_pace';
+        if (isLoudOrTense) return 'loud_tense';
+        if (hasPressure) return 'pressure_cadence';
+        return 'none';
+      }
+
+      function evaluateLiveAudioEnergy(currentStress, normalizedEnergy, recentSamples) {
+        const samples = recentSamples || [];
+        let maxE = normalizedEnergy;
+        let sum = 0;
+        let spikes = 0;
+        for (const s of samples) {
+          if (s > maxE) maxE = s;
+          sum += s;
+          if (s >= 0.68) spikes += 1;
+        }
+        const avg = samples.length ? sum / samples.length : normalizedEnergy;
+        const isAcousticTense = maxE >= 0.78 || (avg >= 0.56 && spikes >= 3);
+
+        let acousticPoints = 0;
+        if (maxE >= 0.85 || spikes >= 5) acousticPoints = 45;
+        else if (isAcousticTense) acousticPoints = 30;
+        else if (avg >= 0.42) acousticPoints = 15;
+
+        const pacePts = pacePointsForWpm(currentStress.wpm, currentStress.isFastSpeech);
+        const combined = Math.min(100, pacePts + acousticPoints);
+        const finalScore = Math.max(combined, Math.round(currentStress.score * 0.65));
+        const level = computeStressLevel(finalScore);
+        const isStressed = isAcousticTense || currentStress.isVoiceStressed;
+        const reason = determineStressReason(
+          currentStress.isFastSpeech,
+          isStressed,
+          currentStress.reason === 'pressure_cadence'
+        );
+
+        return {
+          score: finalScore,
+          level,
+          wpm: currentStress.wpm,
+          voiceEnergy: Math.max(0, Math.min(1, normalizedEnergy)),
+          isFastSpeech: currentStress.isFastSpeech,
+          isVoiceStressed: isStressed,
+          reason
+        };
+      }
+
+      function analyzeStressUtterance(text, matches, prevStress, opts = {}) {
+        const {
+          measuredDurationMs = null,
+          peakVoiceEnergy = prevStress ? prevStress.voiceEnergy : 0,
+          rapidSubmissionGapMs = null
+        } = opts;
+        const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+        if (!words) return prevStress;
+
+        const hasUrgency = matches.some(m => m.categoryId === 'URGENCY');
+        const hasSecrecy = matches.some(m => m.categoryId === 'SECRECY');
+        const hasSecretCode = matches.some(m => m.categoryId === 'SECRET_CODE');
+        const hasMoney = matches.some(m => m.categoryId === 'MONEY_REQUEST');
+        const exclamations = (text.match(/!/g) || []).length;
+        const latinLetters = (text.match(/[A-Za-z]/g) || []).length;
+        const upperLatin = (text.match(/[A-Z]/g) || []).length;
+        const isShoutingCaps = latinLetters >= 8 && (upperLatin / latinLetters) >= 0.45;
+
+        let wpm;
+        if (measuredDurationMs && measuredDurationMs > 0 && words >= 3) {
+          wpm = Math.max(70, Math.min(260, Math.round((words * 60000) / measuredDurationMs)));
+        } else {
+          let est = 124;
+          if (hasUrgency) est += 36;
+          if (hasSecrecy) est += 18;
+          if (hasSecretCode) est += 16;
+          if (hasMoney) est += 10;
+          if (exclamations > 0) est += Math.min(24, exclamations * 12);
+          if (isShoutingCaps) est += 26;
+          if (rapidSubmissionGapMs && rapidSubmissionGapMs > 0 && rapidSubmissionGapMs <= 2400) est += 28;
+          wpm = Math.max(90, Math.min(240, est));
+        }
+
+        const isFast = wpm >= 165;
+        const pacePoints = pacePointsForWpm(wpm, isFast);
+        const isAcousticTense = peakVoiceEnergy >= 0.72 || isShoutingCaps || exclamations >= 1;
+        let acousticPoints = 0;
+        if (peakVoiceEnergy >= 0.85) acousticPoints = 40;
+        else if (peakVoiceEnergy >= 0.72) acousticPoints = 28;
+        else if (isShoutingCaps) acousticPoints = 28;
+        else if (exclamations >= 1) acousticPoints = 14;
+
+        const pressurePoints = (hasUrgency ? 26 : 0) + (hasSecrecy ? 14 : 0) + (hasSecretCode ? 12 : 0);
+        const rawScore = Math.min(100, pacePoints + acousticPoints + pressurePoints);
+        const prevScore = prevStress ? prevStress.score : 0;
+        const smoothedScore = rawScore >= prevScore
+          ? rawScore
+          : Math.min(100, Math.round(prevScore * 0.45 + rawScore * 0.55));
+
+        const hasPressure = pressurePoints >= 20;
+        const isStressed = isAcousticTense || hasPressure || smoothedScore >= 35;
+        const level = computeStressLevel(smoothedScore);
+        const reason = determineStressReason(isFast, isAcousticTense, hasPressure);
+
+        return {
+          score: smoothedScore,
+          level,
+          wpm,
+          voiceEnergy: Math.max(0, Math.min(1, peakVoiceEnergy || 0)),
+          isFastSpeech: isFast,
+          isVoiceStressed: isStressed,
+          reason
+        };
+      }
+
+      function renderStressCard() {
+        const t = translations[state.lang];
+        const s = state.stress;
+        dom.stressTitleText.textContent = t.stressLevelHeading;
+        dom.stressCard.classList.remove('level-elevated', 'level-high');
+        if (s.level === 'elevated') dom.stressCard.classList.add('level-elevated');
+        if (s.level === 'high') dom.stressCard.classList.add('level-high');
+
+        dom.stressLevelBadge.textContent = t.stressLevels[s.level];
+        dom.stressMeterFill.style.width = `${s.score}%`;
+
+        if (s.wpm > 0) {
+          dom.stressDetailText.textContent = `${s.wpm} ${t.stressPaceUnit} • ${t.stressReasons[s.reason]}`;
+        } else if (s.reason !== 'none') {
+          dom.stressDetailText.textContent = t.stressReasons[s.reason];
+        } else {
+          dom.stressDetailText.textContent = t.stressPaceWaiting;
+        }
+
+        if (s.level !== 'normal') {
+          dom.stressAdviceText.textContent = t.stressCalmAdvice;
+          dom.stressAdviceText.classList.remove('hidden');
+        } else {
+          dom.stressAdviceText.classList.add('hidden');
+        }
+      }
+
+      function appendTranscriptBubble(text, matches) {
+        dom.transcriptEmpty.classList.add('hidden');
+        removeInterimBubble();
+
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+
+        const intervals = mergeIntervals(matches);
+        if (!intervals.length) {
+          bubble.textContent = text;
+        } else {
+          let cursor = 0;
+          for (const span of intervals) {
+            if (span.start > cursor) {
+              bubble.appendChild(document.createTextNode(text.slice(cursor, span.start)));
+            }
+            const mark = document.createElement('mark');
+            mark.className = 'trigger-highlight';
+            mark.textContent = text.slice(span.start, span.end);
+            bubble.appendChild(mark);
+            cursor = span.end;
+          }
+          if (cursor < text.length) {
+            bubble.appendChild(document.createTextNode(text.slice(cursor)));
+          }
+        }
+
+        dom.transcriptBox.appendChild(bubble);
+        dom.transcriptBox.scrollTop = dom.transcriptBox.scrollHeight;
+        renderPrivacyModeUi();
+      }
+
+      function setInterimBubble(text) {
+        let el = document.getElementById('interim-bubble');
+        if (!text) {
+          removeInterimBubble();
+          return;
+        }
+        state.hasInterimSpeech = true;
+        dom.transcriptEmpty.classList.add('hidden');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'interim-bubble';
+          el.className = 'bubble interim';
+          dom.transcriptBox.appendChild(el);
+        }
+        el.textContent = text;
+        dom.transcriptBox.scrollTop = dom.transcriptBox.scrollHeight;
+        renderPrivacyModeUi();
+      }
+
+      function removeInterimBubble() {
+        state.hasInterimSpeech = false;
+        const el = document.getElementById('interim-bubble');
+        if (el) el.remove();
+        renderPrivacyModeUi();
+      }
+
+      function showWarningOverlay(level) {
+        const t = translations[state.lang];
+        dom.warningOverlay.classList.remove('level-careful', 'level-danger');
+        dom.warningOverlay.classList.add(level === 'danger' ? 'level-danger' : 'level-careful');
+
+        dom.warningTitle.textContent = level === 'danger' ? t.warnings.dangerTitle : t.warnings.carefulTitle;
+        dom.warningBody.textContent = level === 'danger' ? t.warnings.dangerBody : t.warnings.carefulBody;
+        dom.btnOverlayHangup.textContent = t.warnings.hangUpBtn;
+        dom.btnOverlayKnow.textContent = t.warnings.knowCallerBtn;
+
+        dom.warningOverlay.classList.add('active');
+      }
+
+      function hideWarningOverlay() {
+        dom.warningOverlay.classList.remove('active', 'level-careful', 'level-danger');
+      }
+
+      function showFamilyAlert() {
+        const t = translations[state.lang];
+        dom.familyAlertBadge.textContent = t.familyAlertBadge;
+        dom.familyAlertText.textContent = t.familyAlertText;
+        dom.btnDismissFamilyAlert.textContent = t.familyAlertDismiss;
+        dom.familyAlert.classList.add('visible');
+      }
+
+      function hideFamilyAlert() {
+        dom.familyAlert.classList.remove('visible');
+      }
+
+      function renderSummary() {
+        const t = translations[state.lang];
+        const lvl = state.level;
+
+        dom.summaryRiskCard.classList.remove('level-careful', 'level-danger');
+        if (lvl === 'careful') dom.summaryRiskCard.classList.add('level-careful');
+        if (lvl === 'danger') dom.summaryRiskCard.classList.add('level-danger');
+
+        dom.summaryLevelText.textContent = t.levels[lvl];
+        dom.summaryScoreText.textContent = `${state.score} / 100`;
+
+        dom.summarySignalsList.innerHTML = '';
+        const catIds = Object.keys(state.caughtCategories);
+        if (!catIds.length) {
+          const p = document.createElement('p');
+          p.textContent = t.noSignalsText;
+          dom.summarySignalsList.appendChild(p);
+        } else {
+          for (const catId of catIds) {
+            const info = state.caughtCategories[catId];
+            const item = document.createElement('div');
+            item.className = 'summary-signal-item';
+
+            const title = document.createElement('strong');
+            title.textContent = `${t.categories[catId]} (+${info.points})`;
+
+            const phrases = document.createElement('span');
+            phrases.textContent = t.phrasesLabel + info.phrases.join(', ');
+
+            item.appendChild(title);
+            item.appendChild(phrases);
+            dom.summarySignalsList.appendChild(item);
+          }
+        }
+
+        dom.summaryTipsList.innerHTML = '';
+        for (const tip of t.tips) {
+          const li = document.createElement('li');
+          li.textContent = tip;
+          dom.summaryTipsList.appendChild(li);
+        }
+      }
+
+      // =========================================================================
+      // 8. CALL PROCESSING, WARNINGS & DEMO ENGINE
+      // =========================================================================
+      function processCallerLine(rawText, options = {}) {
+        const {
+          speakLine = false,
+          enText = null,
+          hiText = null,
+          measuredDurationMs = null,
+          peakVoiceEnergy = state.stress.voiceEnergy,
+          rapidSubmissionGapMs = null
+        } = options;
+        const text = (rawText || '').trim();
+        if (!text || !state.isCallActive) return;
+
+        const matches = analyzeLine(text);
+        state.transcript.push({ text, matches });
+        appendTranscriptBubble(text, matches);
+
+        state.stress = analyzeStressUtterance(text, matches, state.stress, {
+          measuredDurationMs,
+          peakVoiceEnergy,
+          rapidSubmissionGapMs
+        });
+        renderStressCard();
+
+        for (const m of matches) {
+          if (!state.caughtCategories[m.categoryId]) {
+            state.caughtCategories[m.categoryId] = {
+              points: m.points,
+              phrases: [m.phrase]
+            };
+          } else {
+            const exists = state.caughtCategories[m.categoryId].phrases.some(
+              p => p.toLowerCase() === m.phrase.toLowerCase()
+            );
+            if (!exists) {
+              state.caughtCategories[m.categoryId].phrases.push(m.phrase);
+            }
+          }
+        }
+
+        let total = 0;
+        for (const catId of Object.keys(state.caughtCategories)) {
+          total += state.caughtCategories[catId].points;
+        }
+        state.score = Math.min(100, total);
+        state.level = computeRiskLevel(state.score);
+        renderRiskMeter();
+
+        let warningTriggered = false;
+
+        if (!state.warningsMuted) {
+          if (state.level === 'danger' && !state.dangerShown) {
+            state.dangerShown = true;
+            state.carefulShown = true; // Never fire Careful after Danger
+            warningTriggered = true;
+            showWarningOverlay('danger');
+            state.stats.dangerSpokenCount += 1;
+            speakText(
+              translations.en.warnings.dangerBody,
+              translations.hi.warnings.dangerBody,
+              { isWarning: true, forceCancel: true }
+            );
+            if (!state.familyAlertShown) {
+              state.familyAlertShown = true;
+              state.stats.familyAlertCount += 1;
+              showFamilyAlert();
+            }
+          } else if (state.level === 'careful' && !state.carefulShown) {
+            state.carefulShown = true;
+            warningTriggered = true;
+            showWarningOverlay('careful');
+            state.stats.carefulSpokenCount += 1;
+            speakText(
+              translations.en.warnings.carefulBody,
+              translations.hi.warnings.carefulBody,
+              { isWarning: true, forceCancel: true }
+            );
+          }
+        }
+
+        if (!warningTriggered && speakLine) {
+          // Do not interrupt an active warning speech
+          speakText(enText || text, hiText || text, {
+            isWarning: false,
+            forceCancel: !state.isSpeakingWarning
+          });
+        }
+      }
+
+      function scheduleNextDemoLine(sessionId) {
+        clearTimeout(state.demoTimer);
+        state.demoTimer = null;
+
+        if (!state.isCallActive || state.callMode !== 'demo' || state.paused || sessionId !== state.callSessionId) {
+          return;
+        }
+
+        const scriptEn = DEMO_SCRIPTS[state.scenarioId].en;
+        const scriptHi = DEMO_SCRIPTS[state.scenarioId].hi;
+        const activeScript = state.lang === 'hi' ? scriptHi : scriptEn;
+
+        if (state.demoIndex >= activeScript.length) {
+          return;
+        }
+
+        const idx = state.demoIndex;
+        state.demoIndex += 1;
+
+        processCallerLine(activeScript[idx], {
+          speakLine: true,
+          enText: scriptEn[idx],
+          hiText: scriptHi[idx]
+        });
+
+        if (state.demoIndex < activeScript.length && state.isCallActive && !state.paused && sessionId === state.callSessionId) {
+          state.demoTimer = setTimeout(() => scheduleNextDemoLine(sessionId), 2500);
+        }
+      }
+
+      function stopAudioEnergyMonitor() {
+        clearInterval(state.audioRafTimer);
+        state.audioRafTimer = null;
+        if (state.audioStream) {
+          try {
+            state.audioStream.getTracks().forEach(track => track.stop());
+          } catch (_) {}
+          state.audioStream = null;
+        }
+        if (state.audioContext) {
+          try {
+            state.audioContext.close();
+          } catch (_) {}
+          state.audioContext = null;
+        }
+        state.audioAnalyser = null;
+      }
+
+      function startAudioEnergyMonitor(sessionId) {
+        stopAudioEnergyMonitor();
+        if (typeof navigator === 'undefined' || !navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+          return;
+        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+          if (!state.isCallActive || state.callMode !== 'mic' || state.paused || sessionId !== state.callSessionId) {
+            stream.getTracks().forEach(t => t.stop());
+            return;
+          }
+          try {
+            const audioCtx = new AudioCtx();
+            const source = audioCtx.createMediaStreamSource(stream);
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            source.connect(analyser);
+            const data = new Uint8Array(analyser.fftSize);
+
+            state.audioStream = stream;
+            state.audioContext = audioCtx;
+            state.audioAnalyser = analyser;
+
+            state.audioRafTimer = setInterval(() => {
+              if (!state.isCallActive || state.callMode !== 'mic' || state.paused || sessionId !== state.callSessionId) {
+                stopAudioEnergyMonitor();
+                return;
+              }
+              analyser.getByteTimeDomainData(data);
+              let sumSq = 0;
+              for (let i = 0; i < data.length; i++) {
+                const v = (data[i] - 128) / 128;
+                sumSq += v * v;
+              }
+              const rms = Math.sqrt(sumSq / data.length);
+              const normalized = Math.min(1, rms * 3.8);
+              if (normalized > state.peakUtteranceEnergy) state.peakUtteranceEnergy = normalized;
+              state.recentEnergySamples.push(normalized);
+              if (state.recentEnergySamples.length > 16) state.recentEnergySamples.shift();
+              state.stress = evaluateLiveAudioEnergy(state.stress, normalized, state.recentEnergySamples);
+              renderStressCard();
+            }, 250);
+          } catch (_) {
+            stream.getTracks().forEach(t => t.stop());
+          }
+        }).catch(() => {});
+      }
+
+      function stopAllRecognition() {
+        state.shouldKeepLiveMic = false;
+        clearTimeout(state.liveRestartTimer);
+        state.liveRestartTimer = null;
+        stopAudioEnergyMonitor();
+
+        if (state.homeRecognition) {
+          try { state.homeRecognition.abort(); } catch (_) {}
+          state.homeRecognition = null;
+        }
+        state.isHomeListening = false;
+        dom.btnVoiceCmd.classList.remove('listening');
+
+        if (state.liveRecognition) {
+          try { state.liveRecognition.abort(); } catch (_) {}
+          state.liveRecognition = null;
+        }
+      }
+
+      function cleanupCallResources() {
+        state.callSessionId += 1;
+        state.isCallActive = false;
+        clearTimeout(state.demoTimer);
+        state.demoTimer = null;
+        clearInterval(state.clockTimer);
+        state.clockTimer = null;
+        stopAllRecognition();
+        cancelSpeech();
+        hideWarningOverlay();
+        hideFamilyAlert();
+      }
+
+      function resetCallState() {
+        state.elapsedSeconds = 0;
+        state.paused = false;
+        state.demoIndex = 0;
+        state.score = 0;
+        state.level = 'safe';
+        state.caughtCategories = {};
+        state.transcript = [];
+        state.isTranscriptRevealed = false;
+        state.hasInterimSpeech = false;
+        state.carefulShown = false;
+        state.dangerShown = false;
+        state.familyAlertShown = false;
+        state.warningsMuted = false;
+        state.speechStartMs = 0;
+        state.lastManualLineAtMs = 0;
+        state.peakUtteranceEnergy = 0;
+        state.recentEnergySamples = [];
+        state.stress = {
+          score: 0,
+          level: 'normal',
+          wpm: 0,
+          voiceEnergy: 0,
+          isFastSpeech: false,
+          isVoiceStressed: false,
+          reason: 'none'
+        };
+        state.stats = {
+          carefulSpokenCount: 0,
+          dangerSpokenCount: 0,
+          familyAlertCount: 0
+        };
+
+        dom.callTimer.textContent = '00:00';
+        dom.transcriptBox.innerHTML = '';
+        dom.transcriptBox.appendChild(dom.transcriptEmpty);
+        dom.transcriptEmpty.classList.remove('hidden');
+        dom.callMicNotice.classList.add('hidden');
+        dom.callMicNotice.classList.remove('error', 'info');
+        dom.callVerdictBanner.classList.add('hidden');
+        dom.callSosBanner.classList.add('hidden');
+        dom.callSosBanner.textContent = '';
+        dom.manualCallerInput.value = '';
+        renderRiskMeter();
+        renderStressCard();
+        renderPrivacyModeUi();
+      }
+
+      function startClockTimer(sessionId) {
+        clearInterval(state.clockTimer);
+        state.clockTimer = setInterval(() => {
+          if (!state.isCallActive || sessionId !== state.callSessionId) {
+            clearInterval(state.clockTimer);
+            return;
+          }
+          if (!state.paused) {
+            state.elapsedSeconds += 1;
+            dom.callTimer.textContent = formatTimer(state.elapsedSeconds);
+          }
+        }, 1000);
+      }
+
+      function startDemoScenario(scenarioId) {
+        if (!DEMO_SCRIPTS[scenarioId]) return;
+        cleanupCallResources();
+        resetCallState();
+
+        const sessionId = state.callSessionId;
+        state.isCallActive = true;
+        state.callMode = 'demo';
+        state.scenarioId = scenarioId;
+
+        applyTranslations();
+        showScreen('call');
+        startClockTimer(sessionId);
+        scheduleNextDemoLine(sessionId);
+      }
+
+      function startLiveMicCall() {
+        cleanupCallResources();
+        resetCallState();
+
+        const sessionId = state.callSessionId;
+        state.isCallActive = true;
+        state.callMode = 'mic';
+        state.scenarioId = null;
+
+        applyTranslations();
+        showScreen('call');
+        startClockTimer(sessionId);
+        beginLiveMicRecognition(sessionId);
+      }
+
+      function endCall(goToSummary = true) {
+        const wasActive = state.isCallActive;
+        const finalLevel = state.level;
+        cleanupCallResources();
+        if (wasActive && goToSummary) {
+          saveCallTo30DayStats(finalLevel);
+          saveCompletedCallToHistory(finalLevel);
+        }
+        if (goToSummary) {
+          applyTranslations();
+          showScreen('summary');
+        } else {
+          applyTranslations();
+          showScreen('home');
+        }
+      }
+
+      function togglePauseResume() {
+        if (!state.isCallActive) return;
+        const t = translations[state.lang];
+        state.paused = !state.paused;
+        dom.btnPauseResume.textContent = state.paused ? t.resumeBtn : t.pauseBtn;
+
+        if (state.paused) {
+          cancelSpeech();
+          if (state.callMode === 'demo') {
+            clearTimeout(state.demoTimer);
+            state.demoTimer = null;
+          } else if (state.callMode === 'mic') {
+            state.shouldKeepLiveMic = false;
+            clearTimeout(state.liveRestartTimer);
+            stopAudioEnergyMonitor();
+            if (state.liveRecognition) {
+              try { state.liveRecognition.abort(); } catch (_) {}
+            }
+            setCallMicNotice(t.pausedStatus, 'info');
+          }
+        } else {
+          if (state.callMode === 'demo') {
+            scheduleNextDemoLine(state.callSessionId);
+          } else if (state.callMode === 'mic') {
+            beginLiveMicRecognition(state.callSessionId);
+          }
+        }
+      }
+
+      function setCallMicNotice(msg, kind = 'info') {
+        dom.callMicNotice.textContent = msg;
+        dom.callMicNotice.classList.remove('hidden', 'error', 'info');
+        dom.callMicNotice.classList.add(kind);
+      }
+
+      function speakVerdict() {
+        const t = translations[state.lang];
+        if (!state.isCallActive) {
+          dom.homeVoiceFeedback.textContent = t.errors.noActiveCall;
+          dom.homeVoiceFeedback.classList.remove('hidden', 'error');
+          speakText(translations.en.errors.noActiveCall, translations.hi.errors.noActiveCall);
+          return;
+        }
+        const lvl = state.level;
+        const msgEn = translations.en.verdicts[lvl];
+        const msgHi = translations.hi.verdicts[lvl];
+        dom.callVerdictBanner.textContent = t.verdicts[lvl];
+        dom.callVerdictBanner.classList.remove('hidden');
+        speakText(msgEn, msgHi, { isWarning: false, forceCancel: true });
+      }
+
+      function readSummaryAloud() {
+        const makeText = (langKey) => {
+          const t = translations[langKey];
+          const cats = Object.keys(state.caughtCategories);
+          const catText = cats.length
+            ? cats.map(id => t.categories[id]).join(', ')
+            : t.noSignalsText;
+          const tipsText = t.tips.join(' ');
+          return `${t.summaryTitle}. ${t.levels[state.level]}, ${state.score} / 100. ${t.signalsHeading}: ${catText}. ${t.tipsHeading}: ${tipsText}`;
+        };
+        speakText(makeText('en'), makeText('hi'), { isWarning: false, forceCancel: true });
+      }
+
+      // =========================================================================
+      // 9. SPEECH RECOGNITION: HOME VOICE COMMANDS & LIVE MIC MODE
+      // =========================================================================
+      function getSpeechRecognitionCtor() {
+        return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      }
+
+      function matchVoiceCommand(rawTranscript) {
+        const text = (rawTranscript || '').trim().toLowerCase();
+        if (!text) return null;
+
+        if (/digital\s*arrest|डिजिटल\s*अरेस्ट/.test(text)) return 'START_A';
+        if (/bank\s*(call|kyc)|बैंक\s*(कॉल|केवाईसी|अधिकारी)/.test(text)) return 'START_B';
+        if (/courier|कूरियर/.test(text)) return 'START_C';
+        if (/family(\s*call)?|फैमिली\s*कॉल|परिवार/.test(text)) return 'START_D';
+        if (/hang\s*up|end\s*call|cut\s*(the\s*)?call|फ़ोन\s*काट|फोन\s*काट|कॉल\s*काट/.test(text)) return 'HANG_UP';
+        if (/is\s*this\s*call\s*real|call\s*real|क्या\s*यह\s*कॉल\s*सही\s*है|कॉल\s*सही\s*है/.test(text)) return 'IS_REAL';
+
+        return null;
+      }
+
+      function handleUnclearVoice() {
+        const t = translations[state.lang];
+        state.voiceRetryCount += 1;
+        dom.homeVoiceFeedback.textContent = t.errors.unclearSpeech;
+        dom.homeVoiceFeedback.classList.remove('hidden');
+        dom.homeVoiceFeedback.classList.add('error');
+
+        speakText(translations.en.errors.unclearSpeech, translations.hi.errors.unclearSpeech);
+
+        if (state.voiceRetryCount >= 2) {
+          dom.homeFallbackTaps.classList.remove('hidden');
+        }
+      }
+
+      function executeMatchedCommand(cmd) {
+        if (cmd === 'START_A') { startDemoScenario('A'); return true; }
+        if (cmd === 'START_B') { startDemoScenario('B'); return true; }
+        if (cmd === 'START_C') { startDemoScenario('C'); return true; }
+        if (cmd === 'START_D') { startDemoScenario('D'); return true; }
+        if (cmd === 'HANG_UP') {
+          if (state.isCallActive) endCall(true);
+          else speakVerdict();
+          return true;
+        }
+        if (cmd === 'IS_REAL') {
+          speakVerdict();
+          return true;
+        }
+        return false;
+      }
+
+      function startHomeVoiceCommand() {
+        const t = translations[state.lang];
+        const SpeechRec = getSpeechRecognitionCtor();
+
+        if (!SpeechRec) {
+          dom.homeVoiceFeedback.textContent = t.errors.micUnsupported;
+          dom.homeVoiceFeedback.classList.remove('hidden');
+          dom.homeVoiceFeedback.classList.add('error');
+          dom.homeFallbackTaps.classList.remove('hidden');
+          return;
+        }
+
+        if (state.isHomeListening && state.homeRecognition) {
+          try { state.homeRecognition.abort(); } catch (_) {}
+          state.isHomeListening = false;
+          applyTranslations();
+          return;
+        }
+
+        cancelSpeech();
+        const rec = new SpeechRec();
+        rec.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+        rec.continuous = false;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        let gotResult = false;
+        let userStopped = false;
+        state.homeRecognition = rec;
+        state.isHomeListening = true;
+        dom.btnVoiceCmd.classList.add('listening');
+        dom.homeVoiceFeedback.classList.add('hidden');
+        dom.homeVoiceFeedback.classList.remove('error');
+        applyTranslations();
+
+        rec.onresult = (event) => {
+          gotResult = true;
+          const transcript = event.results?.[0]?.[0]?.transcript || '';
+          const cmd = matchVoiceCommand(transcript);
+          if (cmd) {
+            state.voiceRetryCount = 0;
+            dom.homeVoiceFeedback.textContent = `${t.errors.heardCommandPrefix}"${transcript}"`;
+            dom.homeVoiceFeedback.classList.remove('hidden', 'error');
+            executeMatchedCommand(cmd);
+          } else {
+            handleUnclearVoice();
+          }
+        };
+
+        rec.onerror = (event) => {
+          const err = event && event.error;
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            userStopped = true;
+            dom.homeVoiceFeedback.textContent = t.errors.micDenied;
+            dom.homeVoiceFeedback.classList.remove('hidden');
+            dom.homeVoiceFeedback.classList.add('error');
+            dom.homeFallbackTaps.classList.remove('hidden');
+          } else if (err === 'no-speech' || err === 'audio-capture' || err === 'network') {
+            gotResult = true;
+            handleUnclearVoice();
+          }
+        };
+
+        rec.onend = () => {
+          state.isHomeListening = false;
+          state.homeRecognition = null;
+          dom.btnVoiceCmd.classList.remove('listening');
+          applyTranslations();
+          if (!gotResult && !userStopped && state.currentScreen === 'home') {
+            handleUnclearVoice();
+          }
+        };
+
+        try {
+          rec.start();
+        } catch (_) {
+          state.isHomeListening = false;
+          dom.btnVoiceCmd.classList.remove('listening');
+          applyTranslations();
+          handleUnclearVoice();
+        }
+      }
+
+      function beginLiveMicRecognition(sessionId) {
+        const t = translations[state.lang];
+        const SpeechRec = getSpeechRecognitionCtor();
+
+        if (!SpeechRec) {
+          setCallMicNotice(t.errors.micUnsupported, 'error');
+          return;
+        }
+
+        state.shouldKeepLiveMic = true;
+        setCallMicNotice(t.listeningLiveStatus, 'info');
+        startAudioEnergyMonitor(sessionId);
+
+        function launchRecognizer() {
+          if (!state.isCallActive || state.callMode !== 'mic' || state.paused || !state.shouldKeepLiveMic || sessionId !== state.callSessionId) {
+            return;
+          }
+
+          const rec = new SpeechRec();
+          rec.lang = state.lang === 'hi' ? 'hi-IN' : 'en-IN';
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.maxAlternatives = 1;
+          state.liveRecognition = rec;
+
+          rec.onspeechstart = () => {
+            if (!state.isCallActive || sessionId !== state.callSessionId || state.paused) return;
+            state.speechStartMs = Date.now();
+            state.peakUtteranceEnergy = 0;
+            state.recentEnergySamples = [];
+          };
+
+          rec.onresult = (event) => {
+            if (!state.isCallActive || sessionId !== state.callSessionId || state.paused) return;
+            let interim = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const res = event.results[i];
+              const chunk = (res[0] && res[0].transcript) ? res[0].transcript.trim() : '';
+              if (!chunk) continue;
+              if (res.isFinal) {
+                const now = Date.now();
+                const durationMs = state.speechStartMs > 0 ? Math.max(600, now - state.speechStartMs) : null;
+                const peakE = state.peakUtteranceEnergy;
+                state.speechStartMs = 0;
+                state.peakUtteranceEnergy = 0;
+
+                const cmd = matchVoiceCommand(chunk);
+                if (cmd === 'IS_REAL' || cmd === 'HANG_UP') {
+                  removeInterimBubble();
+                  executeMatchedCommand(cmd);
+                  return;
+                }
+                processCallerLine(chunk, {
+                  speakLine: false,
+                  measuredDurationMs: durationMs,
+                  peakVoiceEnergy: peakE
+                });
+              } else {
+                if (state.speechStartMs === 0) state.speechStartMs = Date.now();
+                interim += (interim ? ' ' : '') + chunk;
+              }
+            }
+            setInterimBubble(interim);
+          };
+
+          rec.onerror = (event) => {
+            if (sessionId !== state.callSessionId) return;
+            state.speechStartMs = 0;
+            const err = event && event.error;
+            if (err === 'not-allowed' || err === 'service-not-allowed') {
+              state.shouldKeepLiveMic = false;
+              stopAudioEnergyMonitor();
+              setCallMicNotice(translations[state.lang].errors.micDenied, 'error');
+              removeInterimBubble();
+            }
+          };
+
+          rec.onend = () => {
+            removeInterimBubble();
+            if (state.isCallActive && state.callMode === 'mic' && !state.paused && state.shouldKeepLiveMic && sessionId === state.callSessionId) {
+              clearTimeout(state.liveRestartTimer);
+              state.liveRestartTimer = setTimeout(() => launchRecognizer(), 250);
+            }
+          };
+
+          try {
+            rec.start();
+          } catch (_) {
+            if (state.shouldKeepLiveMic && sessionId === state.callSessionId) {
+              clearTimeout(state.liveRestartTimer);
+              state.liveRestartTimer = setTimeout(() => launchRecognizer(), 500);
+            }
+          }
+        }
+
+        launchRecognizer();
+      }
+
+      // =========================================================================
+      // 10. EVENT BINDINGS
+      // =========================================================================
+      dom.btnLangEn.addEventListener('click', () => {
+        if (state.lang === 'en') return;
+        state.lang = 'en';
+        applyTranslations();
+      });
+
+      dom.btnLangHi.addEventListener('click', () => {
+        if (state.lang === 'hi') return;
+        state.lang = 'hi';
+        applyTranslations();
+      });
+
+      dom.btnThemeLight.addEventListener('click', () => {
+        setDarkTheme(false);
+      });
+
+      dom.btnThemeDark.addEventListener('click', () => {
+        setDarkTheme(true);
+      });
+
+      dom.btnStartDemo.addEventListener('click', () => {
+        stopAllRecognition();
+        showScreen('scenarios');
+      });
+
+      dom.btnLiveMic.addEventListener('click', () => {
+        startLiveMicCall();
+      });
+
+      const VOICE_CMD_ICONS = {
+        START_A: {
+          tone: 'tone-amber',
+          svg: '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5L19 10M9 10L14 15M4 20L11 13M11 6L18 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        },
+        START_B: {
+          tone: 'tone-amber',
+          svg: '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10L12 4L21 10H3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10V18M9.5 10V18M14.5 10V18M19 10V18M3 20H21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        },
+        START_C: {
+          tone: 'tone-amber',
+          svg: '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7H15V16H3V7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M15 10H19L21 12.5V16H15V10Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="2" stroke="currentColor" stroke-width="2.2"/><circle cx="17.5" cy="18" r="2" stroke="currentColor" stroke-width="2.2"/></svg>'
+        },
+        START_D: {
+          tone: 'tone-green',
+          svg: '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M3 19C3 15.8 5.7 13.5 9 13.5C12.3 13.5 15 15.8 15 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15 14C17.8 14 20 15.8 20 18.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        },
+        IS_REAL: {
+          tone: 'tone-green',
+          svg: '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2.2"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        },
+        HANG_UP: {
+          tone: 'tone-red',
+          svg: '<svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 15.5C9.5 11.5 14.5 11.5 19.5 15.5L21 13.2C15.5 8.5 8.5 8.5 3 13.2L4.5 15.5Z" fill="currentColor"/><path d="M5 17L7.5 14.5M19 17L16.5 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        }
+      };
+
+      function renderVoiceCommandsModal() {
+        const t = translations[state.lang];
+        dom.voiceModalList.innerHTML = '';
+        for (const item of t.voiceCommandGuide) {
+          const visual = VOICE_CMD_ICONS[item.id] || VOICE_CMD_ICONS.IS_REAL;
+
+          const row = document.createElement('div');
+          row.className = 'voice-guide-row';
+
+          const iconWrap = document.createElement('div');
+          iconWrap.className = `voice-guide-icon ${visual.tone}`;
+          iconWrap.setAttribute('aria-hidden', 'true');
+          iconWrap.innerHTML = visual.svg;
+
+          const body = document.createElement('div');
+          body.className = 'voice-guide-body';
+
+          const phraseEl = document.createElement('div');
+          phraseEl.className = 'voice-guide-phrase';
+          phraseEl.textContent = item.phrase;
+
+          const descEl = document.createElement('div');
+          descEl.className = 'voice-guide-desc';
+          descEl.textContent = item.desc;
+
+          const whenEl = document.createElement('span');
+          whenEl.className = 'voice-guide-when';
+          whenEl.textContent = item.duringCallOnly ? t.voiceModalWhenInCall : t.voiceModalWhenAnytime;
+
+          body.appendChild(phraseEl);
+          body.appendChild(descEl);
+          body.appendChild(whenEl);
+          row.appendChild(iconWrap);
+          row.appendChild(body);
+          dom.voiceModalList.appendChild(row);
+        }
+      }
+
+      function openVoiceCommandsModal() {
+        state.showVoiceCommandsModal = true;
+        renderVoiceCommandsModal();
+        dom.voiceCommandsModal.classList.add('active');
+      }
+
+      function closeVoiceCommandsModal() {
+        state.showVoiceCommandsModal = false;
+        dom.voiceCommandsModal.classList.remove('active');
+      }
+
+      dom.btnVoiceCmd.addEventListener('click', () => {
+        startHomeVoiceCommand();
+      });
+
+      dom.btnOpenVoiceGuide.addEventListener('click', () => {
+        openVoiceCommandsModal();
+      });
+
+      dom.btnVoiceModalTopClose.addEventListener('click', () => {
+        closeVoiceCommandsModal();
+      });
+
+      dom.btnVoiceModalClose.addEventListener('click', () => {
+        closeVoiceCommandsModal();
+      });
+
+      dom.btnVoiceModalSpeak.addEventListener('click', () => {
+        closeVoiceCommandsModal();
+        startHomeVoiceCommand();
+      });
+
+      dom.voiceCommandsModal.addEventListener('click', (e) => {
+        if (e.target === dom.voiceCommandsModal) {
+          closeVoiceCommandsModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.showVoiceCommandsModal) {
+          closeVoiceCommandsModal();
+        }
+      });
+
+      document.querySelectorAll('[data-back-home="true"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          endCall(false);
+        });
+      });
+
+      document.querySelectorAll('[data-scenario]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const scenarioId = btn.getAttribute('data-scenario');
+          startDemoScenario(scenarioId);
+        });
+      });
+
+      dom.manualInputForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = dom.manualCallerInput.value.trim();
+        if (!val || !state.isCallActive) return;
+        const now = Date.now();
+        const gap = state.lastManualLineAtMs > 0 ? now - state.lastManualLineAtMs : null;
+        state.lastManualLineAtMs = now;
+        dom.manualCallerInput.value = '';
+        processCallerLine(val, { speakLine: false, rapidSubmissionGapMs: gap });
+      });
+
+      dom.btnPauseResume.addEventListener('click', togglePauseResume);
+      dom.btnEndCall.addEventListener('click', () => endCall(true));
+      dom.btnIsCallReal.addEventListener('click', speakVerdict);
+
+      dom.btnOverlayHangup.addEventListener('click', () => {
+        endCall(true);
+      });
+
+      dom.btnOverlayKnow.addEventListener('click', () => {
+        state.warningsMuted = true;
+        cancelSpeech();
+        hideWarningOverlay();
+      });
+
+      dom.btnDismissFamilyAlert.addEventListener('click', () => {
+        hideFamilyAlert();
+      });
+
+      document.querySelectorAll('input[name="history-filter"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          if (radio.checked) {
+            state.historyFilter = radio.value;
+            renderCallHistory();
+          }
+        });
+      });
+
+      dom.btnReadAloud.addEventListener('click', readSummaryAloud);
+
+      function sanitizePhoneForUri(raw) {
+        const trimmed = String(raw || '').trim();
+        let out = '';
+        for (let i = 0; i < trimmed.length; i++) {
+          const ch = trimmed[i];
+          if ((ch >= '0' && ch <= '9') || (ch === '+' && i === 0)) out += ch;
+        }
+        return out;
+      }
+
+      function isValidSosPhone(raw) {
+        const digits = sanitizePhoneForUri(raw).replace(/\+/g, '');
+        return digits.length >= 3;
+      }
+
+      function renderSosUi() {
+        const t = translations[state.lang];
+        const cfg = state.sosConfig;
+        dom.homeSosHeading.textContent = t.sosCardTitle;
+        dom.btnEditSos.textContent = t.sosEditBtn;
+        dom.homeSosContactLine.textContent = `${cfg.name} • ${cfg.phone}`;
+        dom.homeSosModePill.textContent = cfg.action === 'call' ? t.sosActionCall : t.sosActionSms;
+
+        dom.txtEmergencySos.textContent = t.emergencySosBtn;
+        const subTpl = cfg.action === 'call' ? t.emergencySosCallSub : t.emergencySosSmsSub;
+        dom.txtEmergencySosSub.textContent = subTpl.replace('{name}', cfg.name);
+
+        const altAction = cfg.action === 'call' ? 'sms' : 'call';
+        const altLabel = altAction === 'call' ? t.sosActionCall : t.sosActionSms;
+        dom.btnEmergencySosAlt.textContent = `${altLabel} (${cfg.name})`;
+
+        dom.sosModalTitle.textContent = t.sosDialogTitle;
+        dom.btnSosModalCloseIcon.setAttribute('aria-label', t.sosCancelBtn);
+        dom.lblSosName.textContent = t.sosNameLabel;
+        dom.lblSosPhone.textContent = t.sosPhoneLabel;
+        dom.lblSosAction.textContent = t.sosActionLabel;
+        dom.txtSosActionSms.textContent = t.sosActionSms;
+        dom.txtSosActionCall.textContent = t.sosActionCall;
+        dom.btnSosSave.textContent = t.sosSaveBtn;
+        dom.btnSosCancel.textContent = t.sosCancelBtn;
+      }
+
+      function saveSosConfig(name, phone, action) {
+        const cleanPhone = String(phone || '').trim();
+        if (!isValidSosPhone(cleanPhone)) return false;
+        const updated = {
+          name: String(name || '').trim() || 'Rohan',
+          phone: cleanPhone,
+          action: action === 'call' ? 'call' : 'sms'
+        };
+        state.sosConfig = updated;
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(SOS_STORAGE_KEY, JSON.stringify(updated));
+          }
+        } catch (_) {}
+        renderSosUi();
+        return true;
+      }
+
+      function openSosModal() {
+        state.showSosModal = true;
+        dom.sosNameInput.value = state.sosConfig.name;
+        dom.sosPhoneInput.value = state.sosConfig.phone;
+        dom.sosActionSms.checked = state.sosConfig.action !== 'call';
+        dom.sosActionCall.checked = state.sosConfig.action === 'call';
+        dom.sosPhoneError.classList.add('hidden');
+        dom.sosSettingsModal.classList.add('active');
+      }
+
+      function closeSosModal() {
+        state.showSosModal = false;
+        dom.sosSettingsModal.classList.remove('active');
+      }
+
+      function buildSosUri(overrideAction) {
+        const t = translations[state.lang];
+        const cfg = state.sosConfig;
+        const action = overrideAction || cfg.action;
+        const cleanPhone = sanitizePhoneForUri(cfg.phone);
+        if (action === 'call') {
+          return `tel:${encodeURIComponent(cleanPhone)}`;
+        }
+        const riskLabel = t.levels[state.level] || t.levels.safe;
+        const body = t.sosMessageTemplate
+          .replace('{risk}', riskLabel)
+          .replace('{score}', String(state.score));
+        return `sms:${encodeURIComponent(cleanPhone)}?body=${encodeURIComponent(body)}`;
+      }
+
+      function triggerEmergencySos(overrideAction) {
+        const t = translations[state.lang];
+        const cfg = state.sosConfig;
+        const action = overrideAction || cfg.action;
+        const uri = buildSosUri(action);
+        state.lastSosUri = uri;
+
+        const tpl = action === 'call' ? t.sosTriggeredCall : t.sosTriggeredSms;
+        dom.callSosBanner.textContent = tpl.replace('{name}', cfg.name).replace('{phone}', cfg.phone);
+        dom.callSosBanner.classList.remove('hidden');
+
+        try {
+          if (typeof window !== 'undefined' && window.location) {
+            window.location.href = uri;
+          }
+        } catch (_) {}
+
+        return uri;
+      }
+
+      dom.btnEditSos.addEventListener('click', openSosModal);
+      dom.btnSosModalCloseIcon.addEventListener('click', closeSosModal);
+      dom.btnSosCancel.addEventListener('click', closeSosModal);
+      dom.sosSettingsModal.addEventListener('click', (e) => {
+        if (e.target === dom.sosSettingsModal) closeSosModal();
+      });
+      dom.sosSettingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const t = translations[state.lang];
+        const action = dom.sosActionCall.checked ? 'call' : 'sms';
+        if (!saveSosConfig(dom.sosNameInput.value, dom.sosPhoneInput.value, action)) {
+          dom.sosPhoneError.textContent = t.sosInvalidPhoneError;
+          dom.sosPhoneError.classList.remove('hidden');
+          return;
+        }
+        closeSosModal();
+      });
+
+      dom.btnEmergencySos.addEventListener('click', () => triggerEmergencySos());
+      dom.btnEmergencySosAlt.addEventListener('click', () => {
+        const altAction = state.sosConfig.action === 'call' ? 'sms' : 'call';
+        triggerEmergencySos(altAction);
+      });
+
+      function renderPrivacyModeUi() {
+        const t = translations[state.lang];
+        const hasContent = state.transcript.length > 0 || state.hasInterimSpeech;
+        const shouldBlur = state.isPrivacyMode && !state.isTranscriptRevealed && hasContent;
+
+        dom.transcriptHeading.textContent = t.transcriptHeading;
+        dom.txtPrivacyMode.textContent = state.isPrivacyMode ? t.privacyModeOn : t.privacyModeOff;
+        dom.btnPrivacyMode.classList.toggle('active', state.isPrivacyMode);
+        dom.btnPrivacyMode.setAttribute('aria-pressed', String(state.isPrivacyMode));
+        dom.txtPrivacyTapReveal.textContent = t.privacyTapToReveal;
+        dom.btnPrivacyRehide.textContent = t.privacyHideAgain;
+
+        dom.transcriptBox.classList.toggle('blurred', shouldBlur);
+        dom.transcriptPrivacyOverlay.classList.toggle('hidden', !shouldBlur);
+        dom.btnPrivacyRehide.classList.toggle(
+          'hidden',
+          !(state.isPrivacyMode && state.isTranscriptRevealed && hasContent)
+        );
+      }
+
+      function togglePrivacyMode() {
+        state.isPrivacyMode = !state.isPrivacyMode;
+        state.isTranscriptRevealed = false;
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(PRIVACY_STORAGE_KEY, String(state.isPrivacyMode));
+          }
+        } catch (_) {}
+        renderPrivacyModeUi();
+      }
+
+      function setTranscriptRevealed(revealed) {
+        state.isTranscriptRevealed = Boolean(revealed);
+        renderPrivacyModeUi();
+      }
+
+      dom.btnPrivacyMode.addEventListener('click', togglePrivacyMode);
+      dom.transcriptPrivacyOverlay.addEventListener('click', () => setTranscriptRevealed(true));
+      dom.btnPrivacyRehide.addEventListener('click', () => setTranscriptRevealed(false));
+
+      // Initial render
+      applyTranslations();
+
+      // Expose test hooks on window for automated headless verification without affecting UX
+      window.__savdhanTestAPI = {
+        analyzeLine,
+        computeRiskLevel,
+        matchVoiceCommand,
+        startDemoScenario,
+        processCallerLine,
+        endCall,
+        getState: () => ({
+          isDarkTheme: state.isDarkTheme,
+          isPrivacyMode: state.isPrivacyMode,
+          isTranscriptRevealed: state.isTranscriptRevealed,
+          showVoiceCommandsModal: state.showVoiceCommandsModal,
+          sosConfig: { ...state.sosConfig },
+          lastSosUri: state.lastSosUri,
+          score: state.score,
+          level: state.level,
+          stress: { ...state.stress },
+          historyFilter: state.historyFilter,
+          carefulShown: state.carefulShown,
+          dangerShown: state.dangerShown,
+          familyAlertShown: state.familyAlertShown,
+          warningsMuted: state.warningsMuted,
+          stats: { ...state.stats },
+          caughtCategories: Object.keys(state.caughtCategories)
+        }),
+        analyzeStressUtterance,
+        evaluateLiveAudioEnergy,
+        setDarkTheme,
+        togglePrivacyMode,
+        setTranscriptRevealed,
+        saveSosConfig,
+        triggerEmergencySos,
+        buildSosUri,
+        openVoiceCommandsModal,
+        closeVoiceCommandsModal,
+        translations,
+        DEMO_SCRIPTS,
+        loadCallHistory,
+        get30DayRiskStats
+      };
+    })();
+  </script>
+</body>
+</html>

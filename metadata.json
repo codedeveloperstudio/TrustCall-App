@@ -1,0 +1,8 @@
+{
+  "name": "TrustCall",
+  "description": "Voice-first live scam-call guard prototype for elderly people in India",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
