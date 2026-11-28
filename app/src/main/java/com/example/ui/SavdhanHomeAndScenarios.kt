@@ -61,11 +61,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -103,6 +106,7 @@ fun HomeScreen(
   onSelectLang: (AppLang) -> Unit,
   onOpenLanguagePicker: () -> Unit,
   onSelectDarkTheme: (Boolean) -> Unit,
+  onToggleGuard: (Boolean) -> Unit = {},
   onStartDemoClick: () -> Unit,
   onLiveMicClick: () -> Unit,
   onTranscribeAudioClick: () -> Unit,
@@ -246,21 +250,27 @@ fun HomeScreen(
       }
     }
 
-    // Hero Guard Card with Logo Blue & Dark Blue Gradient + Official Mark
+    // Hero Guard Card with Logo Blue & Dark Blue Gradient + Official Mark + ON/OFF Switch
+    val guardEnabled = state.isGuardEnabled
+    val guardTitle = if (guardEnabled) strings.guardOnTitle else strings.guardOffTitle
+    val guardSub = if (guardEnabled) strings.guardOnSub else strings.guardOffSub
+    val guardGradient =
+      if (guardEnabled) {
+        listOf(colors.brandDarkBlue, colors.brandCobalt, colors.brandGlow)
+      } else {
+        listOf(Color(0xFF1A253B), Color(0xFF283654), Color(0xFF334466))
+      }
+
     Surface(
       shape = RoundedCornerShape(24.dp),
-      color = colors.brandBlue,
+      color = if (guardEnabled) colors.brandBlue else Color(0xFF283654),
       shadowElevation = 6.dp,
-      modifier = Modifier.fillMaxWidth(),
+      modifier = Modifier.fillMaxWidth().testTag("hero_guard_card"),
     ) {
       Column(
         modifier =
           Modifier.fillMaxWidth()
-            .background(
-              Brush.linearGradient(
-                colors = listOf(colors.brandDarkBlue, colors.brandCobalt, colors.brandGlow),
-              )
-            )
+            .background(Brush.linearGradient(colors = guardGradient))
             .drawBehind {
               val ringCenter = Offset(size.width * 0.9f, size.height * 0.16f)
               drawCircle(
@@ -282,16 +292,17 @@ fun HomeScreen(
         Row(
           modifier = Modifier.fillMaxWidth(),
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(14.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
           Image(
             painter = painterResource(id = R.drawable.img_trustcall_logo_mark),
-            contentDescription = strings.guardOnTitle,
+            contentDescription = guardTitle,
             contentScale = ContentScale.Fit,
             modifier =
               Modifier.size(56.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .border(1.5.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(14.dp)),
+                .border(1.5.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+                .alpha(if (guardEnabled) 1f else 0.7f),
           )
           Column(modifier = Modifier.weight(1f)) {
             Row(
@@ -302,31 +313,50 @@ fun HomeScreen(
                 modifier =
                   Modifier.size(10.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFB7F4C6)),
+                    .background(if (guardEnabled) Color(0xFFB7F4C6) else Color(0xFFFCD34D)),
               )
               Text(
-                text = strings.guardOnTitle,
+                text = guardTitle,
                 style = MaterialTheme.typography.headlineMedium,
                 color = Color.White,
+                modifier = Modifier.testTag("guard_status_title"),
               )
             }
             Text(
-              text = strings.guardOnSub,
-              fontSize = 20.sp,
-              color = Color.White.copy(alpha = 0.96f),
+              text = guardSub,
+              fontSize = 19.sp,
+              color = Color.White.copy(alpha = 0.94f),
             )
           }
+          Switch(
+            checked = guardEnabled,
+            onCheckedChange = onToggleGuard,
+            colors =
+              SwitchDefaults.colors(
+                checkedThumbColor = colors.brandDarkBlue,
+                checkedTrackColor = Color(0xFFB7F4C6),
+                checkedBorderColor = Color.White,
+                uncheckedThumbColor = Color.White,
+                uncheckedTrackColor = Color(0xFF0F172A),
+                uncheckedBorderColor = Color.White.copy(alpha = 0.65f),
+              ),
+            modifier =
+              Modifier.minimumInteractiveComponentSize()
+                .semantics { contentDescription = guardTitle }
+                .testTag("guard_toggle_switch"),
+          )
         }
 
         Image(
           painter = painterResource(id = R.drawable.img_guard_hero),
-          contentDescription = strings.guardOnSub,
+          contentDescription = guardSub,
           contentScale = ContentScale.Crop,
           modifier =
             Modifier.fillMaxWidth()
               .height(136.dp)
               .clip(RoundedCornerShape(16.dp))
-              .border(1.5.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(16.dp)),
+              .border(1.5.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+              .alpha(if (guardEnabled) 1f else 0.6f),
         )
       }
     }

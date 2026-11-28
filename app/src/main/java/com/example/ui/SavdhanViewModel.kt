@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.speech.SpeechRecognizer
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -49,6 +50,7 @@ import kotlinx.coroutines.withContext
 data class SavdhanUiState(
   val lang: AppLang = AppLang.EN,
   val isDarkTheme: Boolean = false,
+  val isGuardEnabled: Boolean = true,
   val currentScreen: AppScreen = AppScreen.HOME,
   val missingTtsLanguages: Set<AppLang> = emptySet(),
   val showLanguagePickerModal: Boolean = false,
@@ -124,6 +126,7 @@ class SavdhanViewModel(application: Application) : AndroidViewModel(application)
       it.copy(
         lang = storage.loadLanguage(),
         isDarkTheme = storage.loadDarkTheme(),
+        isGuardEnabled = storage.loadGuardEnabled(),
         isPrivacyMode = storage.loadPrivacyMode(),
         emergencyContact = storage.loadEmergencyContact(),
       )
@@ -191,6 +194,53 @@ class SavdhanViewModel(application: Application) : AndroidViewModel(application)
     if (_uiState.value.isDarkTheme == enabled) return
     storage.saveDarkTheme(enabled)
     _uiState.update { it.copy(isDarkTheme = enabled) }
+  }
+
+  fun setGuardEnabled(enabled: Boolean) {
+    if (_uiState.value.isGuardEnabled == enabled) return
+    storage.saveGuardEnabled(enabled)
+    if (!enabled) {
+      speech.cancelSpeech()
+      _uiState.update {
+        it.copy(
+          isGuardEnabled = false,
+          activeWarningOverlay = null,
+          showFamilyAlert = false,
+        )
+      }
+    } else {
+      val state = _uiState.value
+      if (state.isCallActive && state.transcript.isNotEmpty()) {
+        val rescoredTranscript =
+          state.transcript.map { bubble ->
+            if (bubble.matches.isNotEmpty()) bubble else bubble.copy(matches = ScamDetector.analyzeLine(bubble.text))
+          }
+        val updatedSignals = state.caughtSignals.toMutableMap()
+        for (bubble in rescoredTranscript) {
+          for (m in bubble.matches) {
+            val existing = updatedSignals[m.category]
+            if (existing == null) {
+              updatedSignals[m.category] = CaughtSignal(m.category, listOf(m.phrase))
+            } else if (existing.phrases.none { it.equals(m.phrase, ignoreCase = true) }) {
+              updatedSignals[m.category] = existing.copy(phrases = existing.phrases + m.phrase)
+            }
+          }
+        }
+        val newScore = updatedSignals.keys.sumOf { it.points }.coerceAtMost(100)
+        val newLevel = ScamDetector.computeRiskLevel(newScore)
+        _uiState.update {
+          it.copy(
+            isGuardEnabled = true,
+            score = newScore,
+            riskLevel = newLevel,
+            caughtSignals = updatedSignals,
+            transcript = rescoredTranscript,
+          )
+        }
+      } else {
+        _uiState.update { it.copy(isGuardEnabled = true) }
+      }
+    }
   }
 
   fun togglePrivacyMode() {
@@ -277,6 +327,41 @@ class SavdhanViewModel(application: Application) : AndroidViewModel(application)
         String.format(java.util.Locale.US, s.sosNoAppFallback, contact.name, contact.phone)
       }
 
+    _uiState.update { it.copy(sosStatusBanner = bannerText) }
+  }
+
+  fun callCyberCrimeHelpline() {
+    val state = _uiState.value
+    val s = Translations.get(state.lang)
+    speech.cancelSpeech()
+    if (state.isCallActive && !state.isPaused) {
+      demoJob?.cancel()
+      shouldKeepLiveMic = false
+      micRestartJob?.cancel()
+      speech.stopListening()
+      _uiState.update { it.copy(isPaused = true) }
+    }
+
+    val intent =
+      Intent(Intent.ACTION_DIAL, Uri.parse("tel:1930")).apply {
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+      }
+
+    var dialerOpened = false
+    val bannerText =
+      try {
+        getApplication<Application>().startActivity(intent)
+        dialerOpened = true
+        String.format(java.util.Locale.US, s.sosTriggeredCall, "Cyber Crime Helpline", "1930")
+      } catch (_: ActivityNotFoundException) {
+        String.format(java.util.Locale.US, s.sosNoAppFallback, "Cyber Crime Helpline", "1930")
+      } catch (_: Exception) {
+        String.format(java.util.Locale.US, s.sosNoAppFallback, "Cyber Crime Helpline", "1930")
+      }
+
+    if (!dialerOpened) {
+      Toast.makeText(getApplication(), bannerText, Toast.LENGTH_LONG).show()
+    }
     _uiState.update { it.copy(sosStatusBanner = bannerText) }
   }
 
@@ -765,17 +850,37 @@ class SavdhanViewModel(application: Application) : AndroidViewModel(application)
     val text = rawText.trim()
     if (text.isEmpty() || !_uiState.value.isCallActive) return
 
+    val state = _uiState.value
+    if (!state.isGuardEnabled) {
+      _uiState.update {
+        it.copy(
+          transcript = it.transcript + TranscriptBubble(text, emptyList()),
+          interimSpeech = "",
+        )
+      }
+      if (speakLine) {
+        speech.speak(
+          lang = state.lang,
+          textInLang = text,
+          fallbackEnText = fallbackEnText ?: text,
+          isWarning = false,
+          forceCancel = false,
+        )
+      }
+      return
+    }
+
     val matches = ScamDetector.analyzeLine(text)
     val updatedStress =
       StressAnalyzer.analyzeUtterance(
         text = text,
         matches = matches,
-        previousState = _uiState.value.stressState,
+        previousState = state.stressState,
         measuredDurationMs = measuredDurationMs,
         peakVoiceEnergy = peakVoiceEnergy,
         rapidSubmissionGapMs = rapidSubmissionGapMs,
       )
-    val updatedSignals = _uiState.value.caughtSignals.toMutableMap()
+    val updatedSignals = state.caughtSignals.toMutableMap()
     for (m in matches) {
       val existing = updatedSignals[m.category]
       if (existing == null) {
@@ -788,11 +893,11 @@ class SavdhanViewModel(application: Application) : AndroidViewModel(application)
     val newScore = updatedSignals.keys.sumOf { it.points }.coerceAtMost(100)
     val newLevel = ScamDetector.computeRiskLevel(newScore)
 
-    var newOverlay: RiskLevel? = _uiState.value.activeWarningOverlay
-    var showFamily = _uiState.value.showFamilyAlert
+    var newOverlay: RiskLevel? = state.activeWarningOverlay
+    var showFamily = state.showFamilyAlert
     var warningTriggered = false
 
-    val lang = _uiState.value.lang
+    val lang = state.lang
     val s = Translations.get(lang)
     val en = Translations.get(AppLang.EN)
 

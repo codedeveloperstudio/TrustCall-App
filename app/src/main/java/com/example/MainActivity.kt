@@ -157,6 +157,7 @@ fun SavdhanAwaazApp(
                 onSelectLang = viewModel::setLanguage,
                 onOpenLanguagePicker = viewModel::openLanguagePicker,
                 onSelectDarkTheme = viewModel::setDarkTheme,
+                onToggleGuard = viewModel::setGuardEnabled,
                 onStartDemoClick = viewModel::openScenarioPicker,
                 onLiveMicClick = { viewModel.startLiveMicMode(requestAudioPermission) },
                 onTranscribeAudioClick = viewModel::openTranscribeAudioScreen,
@@ -179,6 +180,7 @@ fun SavdhanAwaazApp(
                 state = state,
                 strings = strings,
                 onBackHome = { viewModel.endCall(goToSummary = false) },
+                onTurnGuardOn = { viewModel.setGuardEnabled(true) },
                 onSubmitManualLine = viewModel::submitManualLine,
                 onTogglePause = { viewModel.togglePauseResume(requestAudioPermission) },
                 onEndCall = { viewModel.endCall(goToSummary = true) },
@@ -220,6 +222,7 @@ fun SavdhanAwaazApp(
         level = state.activeWarningOverlay,
         strings = strings,
         onHangUp = { viewModel.endCall(goToSummary = true) },
+        onCallCyberCrimeHelpline = viewModel::callCyberCrimeHelpline,
         onKnowCaller = viewModel::muteFurtherWarnings,
       )
 

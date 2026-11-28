@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -106,6 +107,7 @@ fun LiveCallScreen(
   state: SavdhanUiState,
   strings: AppStrings,
   onBackHome: () -> Unit,
+  onTurnGuardOn: () -> Unit = {},
   onSubmitManualLine: (String) -> Unit,
   onTogglePause: () -> Unit,
   onEndCall: () -> Unit,
@@ -179,6 +181,59 @@ fun LiveCallScreen(
       style = MaterialTheme.typography.headlineMedium,
       color = colors.ink,
     )
+
+    if (!state.isGuardEnabled) {
+      Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = colors.amberBg,
+        border = BorderStroke(2.dp, colors.amber),
+        modifier = Modifier.fillMaxWidth().testTag("live_call_guard_off_banner"),
+      ) {
+        Row(
+          modifier = Modifier.fillMaxWidth().padding(14.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          Icon(
+            imageVector = Icons.Filled.WarningAmber,
+            contentDescription = null,
+            tint = colors.amberInk,
+            modifier = Modifier.size(26.dp),
+          )
+          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+              text = strings.guardOffTitle,
+              fontSize = 18.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = colors.ink,
+            )
+            Text(
+              text = strings.guardOffSub,
+              fontSize = 16.sp,
+              color = colors.ink,
+            )
+          }
+          Button(
+            onClick = onTurnGuardOn,
+            colors =
+              ButtonDefaults.buttonColors(
+                containerColor = colors.brandBlue,
+                contentColor = Color.White,
+              ),
+            shape = RoundedCornerShape(12.dp),
+            modifier =
+              Modifier.heightIn(min = 48.dp)
+                .testTag("live_call_turn_guard_on_button"),
+          ) {
+            Text(
+              text = strings.guardTurnOnBtn,
+              fontSize = 16.sp,
+              fontWeight = FontWeight.Bold,
+            )
+          }
+        }
+      }
+    }
 
     // Risk Meter Card + Caught Signal Chips
     val (riskBg, riskBorder, riskAccent, riskIcon) =
@@ -950,6 +1005,7 @@ fun WarningOverlay(
   level: RiskLevel?,
   strings: AppStrings,
   onHangUp: () -> Unit,
+  onCallCyberCrimeHelpline: () -> Unit = {},
   onKnowCaller: () -> Unit,
 ) {
   val colors = SavdhanTheme.colors
@@ -959,13 +1015,21 @@ fun WarningOverlay(
     val fgColor = if (isDanger) Color.White else CarefulAmberInk
 
     Box(
-      modifier = Modifier.fillMaxSize().background(bgColor).padding(24.dp),
+      modifier =
+        Modifier.fillMaxSize()
+          .background(bgColor)
+          .statusBarsPadding()
+          .navigationBarsPadding()
+          .padding(24.dp),
       contentAlignment = Alignment.Center,
     ) {
       Column(
-        modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth(),
+        modifier =
+          Modifier.widthIn(max = 460.dp)
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
       ) {
         Icon(
           imageVector = if (isDanger) Icons.Filled.Report else Icons.Filled.WarningAmber,
@@ -1000,6 +1064,35 @@ fun WarningOverlay(
           modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("overlay_hangup_button"),
         ) {
           Text(text = strings.hangUpBtn, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        }
+        if (isDanger) {
+          Button(
+            onClick = onCallCyberCrimeHelpline,
+            colors =
+              ButtonDefaults.buttonColors(
+                containerColor = NavyInk,
+                contentColor = Color.White,
+              ),
+            border = BorderStroke(1.5.dp, Color.White),
+            shape = RoundedCornerShape(16.dp),
+            modifier =
+              Modifier.fillMaxWidth()
+                .heightIn(min = 64.dp)
+                .testTag("overlay_call_helpline_1930_button"),
+          ) {
+            Icon(
+              imageVector = Icons.Filled.Call,
+              contentDescription = null,
+              modifier = Modifier.size(22.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+              text = strings.callHelpline1930Btn,
+              fontSize = 20.sp,
+              fontWeight = FontWeight.ExtraBold,
+              textAlign = TextAlign.Center,
+            )
+          }
         }
         OutlinedButton(
           onClick = onKnowCaller,

@@ -81,6 +81,12 @@ class CallHistoryStorage(context: Context) {
     prefs.edit().putBoolean(KEY_DARK_THEME, enabled).apply()
   }
 
+  fun loadGuardEnabled(): Boolean = prefs.getBoolean(KEY_GUARD_ENABLED, true)
+
+  fun saveGuardEnabled(enabled: Boolean) {
+    prefs.edit().putBoolean(KEY_GUARD_ENABLED, enabled).apply()
+  }
+
   fun loadPrivacyMode(): Boolean = prefs.getBoolean(KEY_PRIVACY_MODE, false)
 
   fun savePrivacyMode(enabled: Boolean) {
@@ -118,6 +124,7 @@ class CallHistoryStorage(context: Context) {
     private const val KEY_RECENT_5 = "call_history_last_5"
     private const val KEY_STATS_30D = "call_stats_30d"
     private const val KEY_DARK_THEME = "dark_theme_enabled"
+    private const val KEY_GUARD_ENABLED = "guard_enabled"
     private const val KEY_PRIVACY_MODE = "privacy_mode_enabled"
     private const val KEY_APP_LANG = "app_language_code"
     private const val KEY_SOS_NAME = "sos_contact_name"
