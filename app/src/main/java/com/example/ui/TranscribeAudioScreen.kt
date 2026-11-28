@@ -98,13 +98,13 @@ fun TranscribeAudioScreen(
         modifier =
           Modifier.size(46.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(colors.greenBg),
+            .background(colors.brandBg),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = Icons.Filled.GraphicEq,
           contentDescription = strings.transcribeTitle,
-          tint = colors.greenInk,
+          tint = colors.brandInk,
           modifier = Modifier.size(28.dp),
         )
       }
@@ -219,7 +219,7 @@ fun TranscribeAudioScreen(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
           ) {
             CircularProgressIndicator(
-              color = colors.green,
+              color = colors.brandBlue,
               strokeWidth = 4.dp,
               modifier = Modifier.size(32.dp),
             )
@@ -243,7 +243,7 @@ fun TranscribeAudioScreen(
           enabled = !isLoading,
           colors =
             ButtonDefaults.buttonColors(
-              containerColor = if (isRecording) colors.red else colors.green,
+              containerColor = if (isRecording) colors.red else colors.brandBlue,
               contentColor = Color.White,
             ),
           shape = RoundedCornerShape(16.dp),
@@ -492,7 +492,7 @@ fun TranscribeAudioScreen(
             onClick = { onReadAloud(transcriptionState.transcript) },
             colors =
               ButtonDefaults.buttonColors(
-                containerColor = colors.green,
+                containerColor = colors.brandBlue,
                 contentColor = Color.White,
               ),
             shape = RoundedCornerShape(16.dp),

@@ -97,7 +97,7 @@ import com.example.model.RiskLevel
 import com.example.model.SosAction
 import com.example.model.TranscriptBubble
 import com.example.ui.theme.CarefulAmberInk
-import com.example.ui.theme.InkBlack
+import com.example.ui.theme.NavyInk
 import com.example.ui.theme.SavdhanTheme
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -142,7 +142,7 @@ fun LiveCallScreen(
       Surface(
         shape = RoundedCornerShape(16.dp),
         color = colors.cardSurface,
-        border = BorderStroke(2.dp, if (!state.isPaused) colors.green else colors.border),
+        border = BorderStroke(2.dp, if (!state.isPaused) colors.brandBlue else colors.border),
         tonalElevation = 2.dp,
       ) {
         val mins = (state.elapsedSeconds / 60).toString().padStart(2, '0')
@@ -849,7 +849,7 @@ fun SummaryScreen(
 
     Button(
       onClick = onReadAloud,
-      colors = ButtonDefaults.buttonColors(containerColor = colors.green, contentColor = Color.White),
+      colors = ButtonDefaults.buttonColors(containerColor = colors.brandBlue, contentColor = Color.White),
       shape = RoundedCornerShape(18.dp),
       modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp).testTag("read_aloud_button"),
     ) {
@@ -921,7 +921,7 @@ fun SummaryScreen(
               modifier =
                 Modifier.size(34.dp)
                   .clip(CircleShape)
-                  .background(colors.green),
+                  .background(colors.brandBlue),
               contentAlignment = Alignment.Center,
             ) {
               Text(
@@ -993,7 +993,7 @@ fun WarningOverlay(
           onClick = onHangUp,
           colors =
             ButtonDefaults.buttonColors(
-              containerColor = if (isDanger) Color.White else InkBlack,
+              containerColor = if (isDanger) Color.White else NavyInk,
               contentColor = if (isDanger) Color(0xFFB91C1C) else Color.White,
             ),
           shape = RoundedCornerShape(16.dp),
@@ -1003,11 +1003,11 @@ fun WarningOverlay(
         }
         OutlinedButton(
           onClick = onKnowCaller,
-          border = BorderStroke(2.dp, if (isDanger) Color.White else InkBlack),
+          border = BorderStroke(2.dp, if (isDanger) Color.White else NavyInk),
           colors =
             ButtonDefaults.outlinedButtonColors(
               containerColor = if (isDanger) Color.Transparent else Color.White,
-              contentColor = if (isDanger) Color.White else InkBlack,
+              contentColor = if (isDanger) Color.White else NavyInk,
             ),
           shape = RoundedCornerShape(16.dp),
           modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("overlay_know_caller_button"),
@@ -1037,7 +1037,7 @@ fun FamilyAlertSlideCard(
     ) {
       Surface(
         shape = RoundedCornerShape(22.dp),
-        color = InkBlack,
+        color = NavyInk,
         border = BorderStroke(3.dp, Color.White),
         shadowElevation = 12.dp,
         modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth(),
@@ -1059,7 +1059,7 @@ fun FamilyAlertSlideCard(
           Text(text = strings.familyAlertText, fontSize = 20.sp, color = Color.White)
           Button(
             onClick = onDismiss,
-            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = InkBlack),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = NavyInk),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).testTag("dismiss_family_alert_button"),
           ) {

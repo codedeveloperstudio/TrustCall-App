@@ -2,21 +2,32 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light palette
-val WarmPaperBg = Color(0xFFF7F4EC)
+// Light palette — Crisp Ice-Blue & Deep Navy ("TrustCall" logo colors)
+val IcePaperBg = Color(0xFFF2F6FF)
 val CardSurface = Color(0xFFFFFFFF)
-val SoftSurface = Color(0xFFEFEAE0)
-val BorderBeige = Color(0xFFD6CFC2)
-val StrongBorder = Color(0xFF8C8577)
+val SoftBlueSurface = Color(0xFFE6EEFF)
+val InterimBlueSurface = Color(0xFFEDF3FF)
+val BorderBlue = Color(0xFFC3D4F4)
+val StrongBorderBlue = Color(0xFF5672A8)
 
-val InkBlack = Color(0xFF141414)
-val InkMuted = Color(0xFF4A4A4A)
+val NavyInk = Color(0xFF01133F) // Exact "Trust" wordmark dark blue
+val NavyMuted = Color(0xFF3A4E7A)
 
-val GuardGreen = Color(0xFF1E8E3E)
-val GuardGreenDeep = Color(0xFF13682B)
-val GuardGreenGlow = Color(0xFF28A74C)
-val GuardGreenBg = Color(0xFFE6F4EA)
-val GuardGreenInk = Color(0xFF0D421D)
+// Brand Blue & Dark Blue (from TrustCall logo icon & wordmark)
+val TrustBrandBlue = Color(0xFF0058ED) // Exact "Call" royal blue
+val TrustBrandDarkBlue = Color(0xFF0019A0) // Exact icon bottom deep blue
+val TrustBrandNavy = Color(0xFF01184A) // Deep navy accent
+val TrustBrandCobalt = Color(0xFF0137CE) // Mid icon gradient cobalt
+val TrustBrandGlow = Color(0xFF0162FC) // Exact icon top bright blue
+val TrustBrandBg = Color(0xFFE3EEFF)
+val TrustBrandInk = Color(0xFF012269)
+
+// Semantic Safe Green (matches the logo's verified green shield badge)
+val GuardGreen = Color(0xFF04AB45)
+val GuardGreenDeep = Color(0xFF027A30)
+val GuardGreenGlow = Color(0xFF18C458)
+val GuardGreenBg = Color(0xFFE6F7EC)
+val GuardGreenInk = Color(0xFF07471E)
 
 val CarefulAmber = Color(0xFFF29900)
 val CarefulAmberBg = Color(0xFFFEF3D6)
@@ -28,19 +39,26 @@ val DangerRedInk = Color(0xFF6B0E08)
 
 val HighlightYellow = Color(0xFFFFE066)
 
-// High-Contrast Dark palette
-val DarkBg = Color(0xFF0D1117)
-val DarkCardSurface = Color(0xFF161B22)
-val DarkSoftSurface = Color(0xFF21262D)
-val DarkInterimSurface = Color(0xFF1B2028)
-val DarkBorder = Color(0xFF484F58)
-val DarkStrongBorder = Color(0xFF8B949E)
+// High-Contrast Dark Blue palette — Midnight Navy & Electric Royal Blue
+val DarkBlueBg = Color(0xFF050C1F)
+val DarkBlueCardSurface = Color(0xFF0B1733)
+val DarkBlueSoftSurface = Color(0xFF122247)
+val DarkBlueInterimSurface = Color(0xFF0E1C3D)
+val DarkBlueBorder = Color(0xFF28417A)
+val DarkBlueStrongBorder = Color(0xFF5E82CC)
 
-val DarkInkWhite = Color(0xFFFFFFFF)
-val DarkInkMuted = Color(0xFFD0D7DE)
+val DarkInkWhite = Color(0xFFF4F8FF)
+val DarkInkMuted = Color(0xFFB8C9EB)
 
-val DarkGuardGreenBg = Color(0xFF0F2E1A)
-val DarkGuardGreenInk = Color(0xFF8CE99A)
+val DarkBrandBlue = Color(0xFF1A75FF)
+val DarkBrandDarkBlue = Color(0xFF001D6E)
+val DarkBrandCobalt = Color(0xFF0044CC)
+val DarkBrandGlow = Color(0xFF4D94FF)
+val DarkBrandBg = Color(0xFF10285A)
+val DarkBrandInk = Color(0xFF91BFFF)
+
+val DarkGuardGreenBg = Color(0xFF0A2E1A)
+val DarkGuardGreenInk = Color(0xFF7EE8A3)
 
 val DarkCarefulAmberBg = Color(0xFF332200)
 val DarkCarefulAmberInk = Color(0xFFFFD666)

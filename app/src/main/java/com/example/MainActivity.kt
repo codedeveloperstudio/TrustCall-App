@@ -116,7 +116,7 @@ fun SavdhanAwaazApp(
                 Brush.radialGradient(
                   colors =
                     listOf(
-                      colors.green.copy(alpha = if (colors.isDark) 0.14f else 0.08f),
+                      colors.brandBlue.copy(alpha = if (colors.isDark) 0.20f else 0.10f),
                       Color.Transparent,
                     ),
                   center = Offset(size.width * 0.5f, 0f),

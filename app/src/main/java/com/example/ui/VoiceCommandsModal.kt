@@ -91,13 +91,13 @@ fun VoiceCommandsModal(
             modifier =
               Modifier.size(48.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(colors.greenBg),
+                .background(colors.brandBg),
             contentAlignment = Alignment.Center,
           ) {
             Icon(
               imageVector = Icons.Filled.RecordVoiceOver,
               contentDescription = null,
-              tint = colors.greenInk,
+              tint = colors.brandInk,
               modifier = Modifier.size(28.dp),
             )
           }
@@ -152,7 +152,7 @@ fun VoiceCommandsModal(
             onDismiss()
             onSpeakCommand()
           },
-          colors = ButtonDefaults.buttonColors(containerColor = colors.green, contentColor = Color.White),
+          colors = ButtonDefaults.buttonColors(containerColor = colors.brandBlue, contentColor = Color.White),
           shape = RoundedCornerShape(16.dp),
           modifier =
             Modifier.fillMaxWidth()

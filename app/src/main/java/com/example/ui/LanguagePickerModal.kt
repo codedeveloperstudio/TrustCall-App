@@ -88,13 +88,13 @@ fun LanguagePickerModal(
               modifier =
                 Modifier.size(44.dp)
                   .clip(RoundedCornerShape(12.dp))
-                  .background(colors.greenBg),
+                  .background(colors.brandBg),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
                 imageVector = Icons.Filled.Translate,
                 contentDescription = null,
-                tint = colors.greenInk,
+                tint = colors.brandInk,
                 modifier = Modifier.size(26.dp),
               )
             }
@@ -129,11 +129,11 @@ fun LanguagePickerModal(
             Surface(
               onClick = { onSelectLang(lang) },
               shape = RoundedCornerShape(16.dp),
-              color = if (isSelected) colors.greenBg else colors.softSurface,
+              color = if (isSelected) colors.brandBg else colors.softSurface,
               border =
                 BorderStroke(
                   width = if (isSelected) 2.dp else 1.dp,
-                  color = if (isSelected) colors.green else colors.border,
+                  color = if (isSelected) colors.brandBlue else colors.border,
                 ),
               modifier =
                 Modifier.fillMaxWidth()
@@ -153,7 +153,7 @@ fun LanguagePickerModal(
                     text = lang.nativeName,
                     fontSize = 21.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = if (isSelected) colors.greenInk else colors.ink,
+                    color = if (isSelected) colors.brandInk else colors.ink,
                   )
                   if (lang.englishName != lang.nativeName) {
                     Text(
@@ -169,7 +169,7 @@ fun LanguagePickerModal(
                     modifier =
                       Modifier.size(32.dp)
                         .clip(CircleShape)
-                        .background(colors.green),
+                        .background(colors.brandBlue),
                     contentAlignment = Alignment.Center,
                   ) {
                     Icon(

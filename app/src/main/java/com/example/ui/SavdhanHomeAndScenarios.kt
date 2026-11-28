@@ -118,35 +118,29 @@ fun HomeScreen(
     modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
     verticalArrangement = Arrangement.spacedBy(16.dp),
   ) {
-    // Compact Executive Header: Brand Mark + Title + Theme Toggle Icons
+    // Compact Executive Header: TrustCall Official Logo + Theme Toggle Icons
     Row(
       modifier = Modifier.fillMaxWidth(),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-      Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.weight(1f).padding(end = 8.dp),
+      Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = if (colors.isDark) Color(0xFFF3F7FF) else Color.Transparent,
+        border = if (colors.isDark) BorderStroke(1.dp, colors.border) else null,
+        modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp),
       ) {
-        Box(
+        Image(
+          painter = painterResource(id = R.drawable.img_trustcall_logo_lockup),
+          contentDescription = strings.appName,
+          contentScale = ContentScale.Fit,
           modifier =
-            Modifier.size(46.dp)
-              .clip(RoundedCornerShape(14.dp))
-              .background(Brush.linearGradient(listOf(colors.greenDeep, colors.greenGlow))),
-          contentAlignment = Alignment.Center,
-        ) {
-          Icon(
-            imageVector = Icons.Filled.Shield,
-            contentDescription = strings.appName,
-            tint = Color.White,
-            modifier = Modifier.size(26.dp),
-          )
-        }
-        Text(
-          text = strings.appName,
-          style = MaterialTheme.typography.headlineLarge,
-          color = colors.ink,
+            Modifier.height(48.dp)
+              .padding(
+                horizontal = if (colors.isDark) 10.dp else 0.dp,
+                vertical = if (colors.isDark) 6.dp else 2.dp,
+              )
+              .testTag("home_brand_logo"),
         )
       }
 
@@ -212,7 +206,7 @@ fun HomeScreen(
               Icon(
                 imageVector = Icons.Filled.Translate,
                 contentDescription = strings.languageLabel,
-                tint = colors.greenInk,
+                tint = colors.brandInk,
                 modifier = Modifier.size(24.dp),
               )
               Text(
@@ -252,10 +246,10 @@ fun HomeScreen(
       }
     }
 
-    // Hero Guard Card with Gradient, Sound-Wave Aura & Editorial Illustration
+    // Hero Guard Card with Logo Blue & Dark Blue Gradient + Official Mark
     Surface(
       shape = RoundedCornerShape(24.dp),
-      color = colors.green,
+      color = colors.brandBlue,
       shadowElevation = 6.dp,
       modifier = Modifier.fillMaxWidth(),
     ) {
@@ -264,13 +258,13 @@ fun HomeScreen(
           Modifier.fillMaxWidth()
             .background(
               Brush.linearGradient(
-                colors = listOf(colors.greenDeep, colors.green, colors.greenGlow),
+                colors = listOf(colors.brandDarkBlue, colors.brandCobalt, colors.brandGlow),
               )
             )
             .drawBehind {
               val ringCenter = Offset(size.width * 0.9f, size.height * 0.16f)
               drawCircle(
-                color = Color.White.copy(alpha = 0.08f),
+                color = Color.White.copy(alpha = 0.09f),
                 radius = size.minDimension * 0.45f,
                 center = ringCenter,
                 style = Stroke(width = 2.5.dp.toPx()),
@@ -290,21 +284,15 @@ fun HomeScreen(
           verticalAlignment = Alignment.CenterVertically,
           horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-          Box(
+          Image(
+            painter = painterResource(id = R.drawable.img_trustcall_logo_mark),
+            contentDescription = strings.guardOnTitle,
+            contentScale = ContentScale.Fit,
             modifier =
-              Modifier.size(54.dp)
-                .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.22f))
-                .border(1.5.dp, Color.White.copy(alpha = 0.45f), CircleShape),
-            contentAlignment = Alignment.Center,
-          ) {
-            Icon(
-              imageVector = Icons.Filled.VerifiedUser,
-              contentDescription = strings.guardOnTitle,
-              tint = Color.White,
-              modifier = Modifier.size(32.dp),
-            )
-          }
+              Modifier.size(56.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .border(1.5.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(14.dp)),
+          )
           Column(modifier = Modifier.weight(1f)) {
             Row(
               verticalAlignment = Alignment.CenterVertically,
@@ -347,14 +335,14 @@ fun HomeScreen(
     Surface(
       onClick = onStartDemoClick,
       shape = RoundedCornerShape(20.dp),
-      color = colors.green,
+      color = colors.brandBlue,
       shadowElevation = 4.dp,
       modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp).testTag("start_demo_button"),
     ) {
       Row(
         modifier =
           Modifier.fillMaxWidth()
-            .background(Brush.horizontalGradient(listOf(colors.greenDeep, colors.green)))
+            .background(Brush.horizontalGradient(listOf(colors.brandDarkBlue, colors.brandBlue)))
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -411,8 +399,8 @@ fun HomeScreen(
           ActionFeatureTile(
             label = strings.transcribeAudioBtn,
             icon = Icons.Filled.GraphicEq,
-            iconBg = colors.greenBg,
-            iconTint = colors.greenInk,
+            iconBg = colors.brandBg,
+            iconTint = colors.brandInk,
             onClick = onTranscribeAudioClick,
             modifier = Modifier.weight(1f).testTag("transcribe_audio_button"),
           )
@@ -430,8 +418,8 @@ fun HomeScreen(
           ActionFeatureTile(
             label = strings.transcribeAudioBtn,
             icon = Icons.Filled.GraphicEq,
-            iconBg = colors.greenBg,
-            iconTint = colors.greenInk,
+            iconBg = colors.brandBg,
+            iconTint = colors.brandInk,
             onClick = onTranscribeAudioClick,
             modifier = Modifier.fillMaxWidth().testTag("transcribe_audio_button"),
           )
@@ -455,7 +443,7 @@ fun HomeScreen(
           onClick = onVoiceCmdClick,
           colors =
             ButtonDefaults.buttonColors(
-              containerColor = if (state.isHomeListening) colors.green else colors.selectedPillBg,
+              containerColor = if (state.isHomeListening) colors.brandBlue else colors.selectedPillBg,
               contentColor = if (state.isHomeListening) Color.White else colors.selectedPillFg,
             ),
           shape = RoundedCornerShape(16.dp),
@@ -564,9 +552,9 @@ fun HomeScreen(
     // Privacy Banner & Prototype Note
     NoticeBanner(
       text = strings.privacyBanner,
-      bgColor = colors.greenBg,
-      borderColor = colors.green,
-      textColor = colors.greenInk,
+      bgColor = colors.brandBg,
+      borderColor = colors.brandBlue,
+      textColor = colors.brandInk,
       leadingIcon = Icons.Filled.Lock,
     )
     Text(
